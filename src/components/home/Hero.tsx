@@ -231,6 +231,30 @@ export default function Hero() {
           </div>
         </div>
 
+        {/* Mobile Tech Badges (visible on < sm screens) */}
+        <div className="sm:hidden grid grid-cols-3 gap-2.5 mt-4">
+          {[...TECH_BADGES_LEFT, ...TECH_BADGES_RIGHT].map((tech, idx) => {
+            const Icon = tech.icon;
+            return (
+              <motion.div
+                key={`mob-${tech.label}`}
+                animate={{ y: [0, idx % 2 === 0 ? -4 : 4, 0] }}
+                transition={{
+                  duration: 3 + idx * 0.25,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#0b1533]/90 [html.light_&]:bg-white border border-white/15 [html.light_&]:border-slate-200 shadow-md"
+              >
+                <Icon />
+                <span className="text-[11px] font-semibold text-slate-100 [html.light_&]:text-slate-800 truncate">
+                  {tech.label}
+                </span>
+              </motion.div>
+            );
+          })}
+        </div>
+
         {/* Bottom 4 Trust Items */}
         <div className="mt-10 pt-6 border-t border-white/10 [html.light_&]:border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-4">
           {TRUST_ITEMS.map((item) => {

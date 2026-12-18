@@ -51,8 +51,8 @@ export default function Navbar() {
       <header
         className={`sticky top-0 z-50 transition-all duration-300 border-b ${
           isScrolled
-            ? "bg-[#060d20]/95 backdrop-blur-xl border-white/[0.08] shadow-lg shadow-black/30"
-            : "bg-[#060d20]/80 backdrop-blur-md border-white/[0.05]"
+            ? "bg-[#060d20]/95 [html.light_&]:bg-white/95 backdrop-blur-xl border-white/[0.08] [html.light_&]:border-slate-200 shadow-lg shadow-black/30 [html.light_&]:shadow-slate-200/50"
+            : "bg-[#060d20]/80 [html.light_&]:bg-white/85 backdrop-blur-md border-white/[0.05] [html.light_&]:border-slate-200/80"
         }`}
       >
         <Container>
@@ -60,7 +60,7 @@ export default function Navbar() {
             {/* Brand Logo */}
             <Link
               href="/#home"
-              className="group inline-flex items-center gap-2.5 font-bold text-xl sm:text-2xl tracking-tight text-white"
+              className="group inline-flex items-center gap-2.5 font-bold text-xl sm:text-2xl tracking-tight text-white [html.light_&]:text-slate-900"
               aria-label="DevSparks home"
             >
               <span className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/60 shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-transform duration-300 group-hover:scale-105">
@@ -78,7 +78,7 @@ export default function Navbar() {
 
             {/* Desktop Navigation */}
             <nav
-              className="hidden md:flex items-center gap-7 text-[13px] font-medium text-slate-300"
+              className="hidden md:flex items-center gap-7 text-[13px] font-medium text-slate-300 [html.light_&]:text-slate-600"
               aria-label="Main navigation"
             >
               {navLinks.map((link) => {
@@ -89,7 +89,7 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     className={`transition-colors duration-200 hover:text-[#f59e0b] relative py-1 ${
-                      isActive ? "text-white font-semibold" : ""
+                      isActive ? "text-white [html.light_&]:text-slate-900 font-semibold" : ""
                     }`}
                   >
                     {link.label}
@@ -105,7 +105,7 @@ export default function Navbar() {
             <div className="flex items-center gap-2.5 sm:gap-3">
               <Link
                 href="/#contact"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#f59e0b]/70 bg-[#0d1733] px-5 py-2 text-xs sm:text-[13px] font-semibold text-white shadow-[0_0_20px_rgba(245,158,11,0.18)] transition-all duration-200 hover:bg-[#f59e0b]/15 hover:-translate-y-0.5"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#f59e0b]/70 bg-[#0d1733] [html.light_&]:bg-amber-50 px-5 py-2 text-xs sm:text-[13px] font-semibold text-white [html.light_&]:text-slate-900 shadow-[0_0_20px_rgba(245,158,11,0.18)] transition-all duration-200 hover:bg-[#f59e0b]/15 hover:-translate-y-0.5"
               >
                 Let&apos;s talk
                 <ArrowRight className="w-3.5 h-3.5 text-[#f59e0b]" />
@@ -116,7 +116,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-white/[0.1] text-white hover:bg-white/[0.05] focus:outline-none focus:ring-2 focus:ring-[#f59e0b]"
+                className="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-white/[0.12] [html.light_&]:border-slate-300 text-white [html.light_&]:text-slate-900 hover:bg-white/[0.05] [html.light_&]:hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#f59e0b]"
                 aria-expanded={isMenuOpen}
                 aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
               >
