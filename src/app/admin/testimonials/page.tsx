@@ -59,17 +59,17 @@ export default function TestimonialsAdminPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading text-2xl font-bold text-slate-900">
+        <h1 className="font-heading text-2xl font-bold text-white">
           Testimonials
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500">
+        <p className="text-xs sm:text-sm text-slate-400">
           Curate client reviews and feedback.
         </p>
       </div>
 
       <form
         onSubmit={handleCreate}
-        className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
+        className="rounded-2xl bg-[#0d1836] border border-white/10 p-5 shadow-lg grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
       >
         <div className="md:col-span-3">
           <input
@@ -78,7 +78,7 @@ export default function TestimonialsAdminPage() {
             value={clientName}
             onChange={(e) => setClientName(e.target.value)}
             placeholder="Client name"
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div className="md:col-span-2">
@@ -87,7 +87,7 @@ export default function TestimonialsAdminPage() {
             value={company}
             onChange={(e) => setCompany(e.target.value)}
             placeholder="Company"
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div className="md:col-span-5">
@@ -97,7 +97,7 @@ export default function TestimonialsAdminPage() {
             value={quote}
             onChange={(e) => setQuote(e.target.value)}
             placeholder="Client testimonial quote..."
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div className="md:col-span-2">
@@ -114,14 +114,14 @@ export default function TestimonialsAdminPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {loading ? (
-          <p className="text-xs text-slate-500">Loading testimonials...</p>
+          <p className="text-xs text-slate-400">Loading testimonials...</p>
         ) : items.length === 0 ? (
-          <p className="text-xs text-slate-500">No testimonials added yet.</p>
+          <p className="text-xs text-slate-400">No testimonials added yet.</p>
         ) : (
           items.map((t) => (
             <div
               key={t._id}
-              className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs flex justify-between gap-4"
+              className="rounded-2xl bg-[#0d1836] border border-white/10 p-5 shadow-lg flex justify-between gap-4"
             >
               <div>
                 <div className="flex items-center gap-1 text-amber-400 mb-2">
@@ -129,12 +129,12 @@ export default function TestimonialsAdminPage() {
                     <Star key={i} className="w-3.5 h-3.5 fill-current" />
                   ))}
                 </div>
-                <p className="text-sm text-slate-700 italic">&ldquo;{t.quote}&rdquo;</p>
-                <p className="text-xs font-bold text-slate-900 mt-3">
+                <p className="text-sm text-slate-200 italic">&ldquo;{t.quote}&rdquo;</p>
+                <p className="text-xs font-bold text-white mt-3">
                   {t.clientName}{" "}
                   {t.company && (
-                    <span className="font-normal text-slate-500">
-                      · {t.company}
+                    <span className="font-normal text-slate-400">
+                      &bull; {t.company}
                     </span>
                   )}
                 </p>
@@ -142,7 +142,7 @@ export default function TestimonialsAdminPage() {
               <button
                 type="button"
                 onClick={() => void handleDelete(t._id)}
-                className="self-start p-1.5 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer"
+                className="self-start p-1.5 rounded-lg text-slate-400 hover:text-rose-400 cursor-pointer"
                 aria-label="Delete testimonial"
               >
                 <Trash2 className="w-4 h-4" />

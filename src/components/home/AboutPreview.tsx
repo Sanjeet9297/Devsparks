@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 
 const highlights = [
@@ -34,30 +37,43 @@ export default function AboutPreview() {
               <div className="absolute w-[210px] h-[210px] rounded-full border border-[#9e8cff]/30 [html.light_&]:border-indigo-500/40 pointer-events-none" />
 
               {/* Center Emblem: Large DevSparks Logo */}
-              <div className="relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/70 shadow-[0_0_55px_rgba(245,158,11,0.35)] [html.light_&]:shadow-[0_12px_35px_rgba(245,158,11,0.28)]">
+              <motion.div
+                animate={{ y: [-8, 8, -8] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                whileHover={{ scale: 1.06 }}
+                className="relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/70 shadow-[0_0_55px_rgba(245,158,11,0.35)] [html.light_&]:shadow-[0_12px_35px_rgba(245,158,11,0.28)]"
+              >
                 <Image
                   src="/images/devsparks.jpg"
                   alt="DevSparks Logo"
                   fill
                   className="object-cover"
                 />
-              </div>
+              </motion.div>
 
               {/* Mini Stat 1 (Top Left) */}
-              <div className="absolute top-5 left-5 z-20 px-3.5 py-2.5 rounded-2xl bg-[#11182b]/90 [html.light_&]:bg-white/95 border border-white/[0.12] [html.light_&]:border-slate-200/90 [html.light_&]:shadow-md backdrop-blur-md shadow-lg">
+              <motion.div
+                animate={{ y: [0, -5, 0] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute top-5 left-5 z-20 px-3.5 py-2.5 rounded-2xl bg-[#11182b]/90 [html.light_&]:bg-white/95 border border-white/[0.12] [html.light_&]:border-slate-200/90 [html.light_&]:shadow-md backdrop-blur-md shadow-lg"
+              >
                 <span className="font-heading font-bold text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] block">
                   Design + code
                 </span>
                 <span className="text-[11px] text-[#a3adc8] [html.light_&]:text-slate-500">One focused team</span>
-              </div>
+              </motion.div>
 
               {/* Mini Stat 2 (Bottom Right) */}
-              <div className="absolute bottom-5 right-5 z-20 px-3.5 py-2.5 rounded-2xl bg-[#11182b]/90 [html.light_&]:bg-white/95 border border-white/[0.12] [html.light_&]:border-slate-200/90 [html.light_&]:shadow-md backdrop-blur-md shadow-lg text-right">
+              <motion.div
+                animate={{ y: [0, 5, 0] }}
+                transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute bottom-5 right-5 z-20 px-3.5 py-2.5 rounded-2xl bg-[#11182b]/90 [html.light_&]:bg-white/95 border border-white/[0.12] [html.light_&]:border-slate-200/90 [html.light_&]:shadow-md backdrop-blur-md shadow-lg text-right"
+              >
                 <span className="font-heading font-bold text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] block">
                   Built around you
                 </span>
                 <span className="text-[11px] text-[#a3adc8] [html.light_&]:text-slate-500">Not one-size-fits-all</span>
-              </div>
+              </motion.div>
             </div>
           </div>
 

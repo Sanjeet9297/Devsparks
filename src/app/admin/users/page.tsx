@@ -74,16 +74,16 @@ export default function UsersAdminPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading text-2xl font-bold text-slate-900">
+        <h1 className="font-heading text-2xl font-bold text-white">
           Users &amp; Roles
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500">
+        <p className="text-xs sm:text-sm text-slate-400">
           Create team accounts and manage access roles.
         </p>
       </div>
 
       {error && (
-        <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+        <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -91,7 +91,7 @@ export default function UsersAdminPage() {
 
       <form
         onSubmit={handleCreate}
-        className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
+        className="rounded-2xl bg-[#0d1836] border border-white/10 p-5 shadow-lg grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
       >
         <div className="md:col-span-3">
           <input
@@ -100,7 +100,7 @@ export default function UsersAdminPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Full name"
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div className="md:col-span-3">
@@ -110,7 +110,7 @@ export default function UsersAdminPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Email address"
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div className="md:col-span-2">
@@ -121,14 +121,14 @@ export default function UsersAdminPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Password (6+)"
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
           />
         </div>
         <div className="md:col-span-2">
           <select
             value={role}
             onChange={(e) => setRole(e.target.value as UserRole)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white"
           >
             <option value="editor">Editor</option>
             <option value="admin">Admin</option>
@@ -147,25 +147,25 @@ export default function UsersAdminPage() {
         </div>
       </form>
 
-      <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs">
+      <div className="rounded-2xl bg-[#0d1836] border border-white/10 overflow-hidden shadow-lg">
         {loading ? (
-          <div className="p-8 text-center text-xs text-slate-500">Loading users...</div>
+          <div className="p-8 text-center text-xs text-slate-400">Loading users...</div>
         ) : (
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-white/10 bg-[#091229] text-[11px] uppercase tracking-wider text-slate-400">
                 <th className="py-3 px-4">User</th>
                 <th className="py-3 px-4">Role</th>
                 <th className="py-3 px-4">Created</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
+            <tbody className="divide-y divide-white/10 text-xs sm:text-sm">
               {users.map((u) => (
-                <tr key={u._id}>
+                <tr key={u._id} className="hover:bg-white/[0.03]">
                   <td className="py-3 px-4">
-                    <p className="font-semibold text-slate-800">{u.name}</p>
-                    <p className="text-xs text-slate-500">{u.email}</p>
+                    <p className="font-semibold text-white">{u.name}</p>
+                    <p className="text-xs text-slate-400">{u.email}</p>
                   </td>
                   <td className="py-3 px-4">
                     <select
@@ -173,21 +173,21 @@ export default function UsersAdminPage() {
                       onChange={(e) =>
                         void handleRoleChange(u._id, e.target.value as UserRole)
                       }
-                      className="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold"
+                      className="rounded-lg border border-white/10 bg-[#091229] px-2.5 py-1 text-xs font-semibold text-white"
                     >
                       <option value="super_admin">Super Admin</option>
                       <option value="admin">Admin</option>
                       <option value="editor">Editor</option>
                     </select>
                   </td>
-                  <td className="py-3 px-4 text-xs text-slate-500">
+                  <td className="py-3 px-4 text-xs text-slate-400">
                     {new Date(u.createdAt).toLocaleDateString()}
                   </td>
                   <td className="py-3 px-4 text-right">
                     <button
                       type="button"
                       onClick={() => void handleDelete(u._id)}
-                      className="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-rose-600 cursor-pointer"
+                      className="p-1.5 rounded-lg border border-white/10 text-slate-400 hover:text-rose-400 cursor-pointer"
                       aria-label="Delete user"
                     >
                       <Trash2 className="w-3.5 h-3.5" />

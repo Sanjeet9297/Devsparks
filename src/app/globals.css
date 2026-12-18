@@ -30,17 +30,18 @@ body {
   min-height: 100vh;
 }
 
-/* Background ambient gradients */
+/* Background ambient gradients: Blue + Orange across the page */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background: 
-    radial-gradient(ellipse 60% 50% at 15% 10%, rgba(56, 71, 165, 0.15), transparent 60%),
-    radial-gradient(ellipse 55% 45% at 85% 40%, rgba(24, 191, 166, 0.10), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 50% 80%, rgba(189, 140, 255, 0.08), transparent 50%);
+  background:
+    radial-gradient(ellipse 65% 55% at 75% 18%, rgba(37, 99, 235, 0.24), transparent 62%),
+    radial-gradient(ellipse 50% 45% at 88% 48%, rgba(249, 115, 22, 0.18), transparent 58%),
+    radial-gradient(ellipse 55% 50% at 15% 65%, rgba(37, 99, 235, 0.18), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 80% 88%, rgba(245, 158, 11, 0.15), transparent 58%);
 }
 
 h1, h2, h3, h4, .font-heading {
@@ -63,7 +64,7 @@ h1, h2, h3, h4, .font-heading {
 
 .topline-glow {
   height: 3px;
-  background: linear-gradient(90deg, #7886ff, #53f5dc, #bd8cff);
+  background: linear-gradient(90deg, #2563eb, #38bdf8, #f59e0b, #f97316);
 }
 
 .glass-panel {

@@ -11,6 +11,8 @@ import {
   adminFetch,
   clearAdminToken,
   getAdminToken,
+  getCachedAdminUser,
+  setCachedAdminUser,
 } from "@/lib/adminApi";
 
 export default function AdminLayout({
@@ -22,9 +24,13 @@ export default function AdminLayout({
   const router = useRouter();
   const isLoginPage = pathname === "/admin/login";
 
-  const [user, setUser] = useState<AdminUser | null>(null);
+  const [user, setUser] = useState<AdminUser | null>(() =>
+    getCachedAdminUser()
+  );
   const [unreadEnquiries, setUnreadEnquiries] = useState(0);
-  const [authReady, setAuthReady] = useState(isLoginPage);
+  const [hasToken, setHasToken] = useState<boolean>(() =>
+    isLoginPage ? true : Boolean(getAdminToken())
+  );
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const handleLogout = useCallback(() => {
@@ -51,35 +57,30 @@ export default function AdminLayout({
     ])
       .then(([meRes, dashRes]) => {
         if (cancelled) return;
+        setHasToken(true);
         setUser(meRes.data.user);
+        setCachedAdminUser(meRes.data.user);
         setUnreadEnquiries(dashRes.data.counts.newEnquiries);
-        setAuthReady(true);
       })
       .catch((err) => {
         if (cancelled) return;
         if (err instanceof AdminApiError && err.status === 401) {
           clearAdminToken();
           router.replace("/admin/login");
-          return;
         }
-        setAuthReady(true);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [isLoginPage, pathname, router]);
+  }, [isLoginPage, router]);
 
   if (isLoginPage) {
     return <>{children}</>;
   }
 
-  if (!authReady) {
-    return (
-      <div className="min-h-screen bg-[#070f23] flex items-center justify-center text-sm font-medium text-slate-300">
-        Loading DevSparks Admin...
-      </div>
-    );
+  if (!hasToken) {
+    return null;
   }
 
   return (

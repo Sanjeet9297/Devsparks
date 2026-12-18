@@ -14,9 +14,11 @@ import {
 } from "lucide-react";
 import {
   AdminApiError,
+  AdminUser,
   adminFetch,
   getAdminToken,
   setAdminToken,
+  setCachedAdminUser,
 } from "@/lib/adminApi";
 
 export default function AdminLoginPage() {
@@ -57,13 +59,14 @@ export default function AdminLoginPage() {
     try {
       const res = await adminFetch<{
         success: true;
-        data: { token: string };
+        data: { token: string; user: AdminUser };
       }>("/api/v1/auth/login", {
         method: "POST",
         body: JSON.stringify({ email: trimmedEmail, password }),
       });
 
       setAdminToken(res.data.token);
+      setCachedAdminUser(res.data.user);
       router.replace("/admin");
     } catch (err) {
       if (err instanceof AdminApiError) {

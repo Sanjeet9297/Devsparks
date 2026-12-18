@@ -128,6 +128,7 @@ export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 const ADMIN_TOKEN_KEY = "devsparks_admin_token";
+const ADMIN_USER_KEY = "devsparks_admin_user";
 
 export function getAdminToken(): string {
   if (typeof window === "undefined") return "";
@@ -139,9 +140,25 @@ export function setAdminToken(token: string): void {
   localStorage.setItem(ADMIN_TOKEN_KEY, token);
 }
 
+export function getCachedAdminUser(): AdminUser | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(ADMIN_USER_KEY);
+    return raw ? (JSON.parse(raw) as AdminUser) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function setCachedAdminUser(user: AdminUser): void {
+  if (typeof window === "undefined") return;
+  localStorage.setItem(ADMIN_USER_KEY, JSON.stringify(user));
+}
+
 export function clearAdminToken(): void {
   if (typeof window === "undefined") return;
   localStorage.removeItem(ADMIN_TOKEN_KEY);
+  localStorage.removeItem(ADMIN_USER_KEY);
 }
 
 export function getInitials(name: string): string {

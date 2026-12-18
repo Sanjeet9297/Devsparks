@@ -1,7 +1,28 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { projectsData } from "@/data/projects";
+import { API_BASE_URL, ProjectItem as AdminProjectItem } from "@/lib/adminApi";
+
+interface DisplayProject {
+  id: string;
+  title: string;
+  description: string;
+  artLabel: string;
+  tags: string[];
+  thumbnailUrl?: string;
+  liveUrl?: string;
+}
+
+const ART_KEYS = [
+  "brand-web",
+  "mobile-product",
+  "business-dashboard",
+  "ai-automation-concept",
+];
 
 const artStyles: Record<
   string,
@@ -57,8 +78,49 @@ const artStyles: Record<
 };
 
 export default function Portfolio() {
+  const [liveProjects, setLiveProjects] = useState<DisplayProject[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_BASE_URL}/api/v1/public/projects`)
+      .then((res) => res.json())
+      .then((payload) => {
+        if (cancelled || !payload?.success || !Array.isArray(payload.data)) {
+          return;
+        }
+        const mapped: DisplayProject[] = (
+          payload.data as AdminProjectItem[]
+        ).map((item) => ({
+          id: item._id,
+          title: item.title,
+          description: item.description,
+          artLabel: item.category,
+          tags:
+            item.tags && item.tags.length > 0 ? item.tags : [item.category],
+          thumbnailUrl: item.thumbnailUrl,
+          liveUrl: item.liveUrl,
+        }));
+        setLiveProjects(mapped);
+      })
+      .catch(() => {
+        // Fallback silently to default showcase cards
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const displayedProjects: DisplayProject[] = [
+    ...liveProjects,
+    ...projectsData,
+  ];
+
   return (
-    <section id="work" className="py-20 md:py-28 border-t border-white/[0.08] [html.light_&]:border-slate-200/80 relative">
+    <section
+      id="work"
+      className="py-20 md:py-28 border-t border-white/[0.08] [html.light_&]:border-slate-200/80 relative"
+    >
       <Container>
         <SectionHeading
           kicker="Selected capabilities"
@@ -69,61 +131,64 @@ export default function Portfolio() {
               <span className="text-gradient">a clear purpose.</span>
             </>
           }
-          subtitle="Here are the kinds of digital experiences we can help bring to life. These are illustrative concept cards, not client case studies."
+          subtitle="Here are the kinds of digital experiences we can help bring to life, along with live projects published from the DevSparks studio."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projectsData.map((project) => {
-            const art = artStyles[project.id] || artStyles["brand-web"];
+          {displayedProjects.map((project, idx) => {
+            const art =
+              artStyles[project.id] ||
+              artStyles[ART_KEYS[idx % ART_KEYS.length]];
             return (
               <div
                 key={project.id}
                 className="group p-6 sm:p-7 rounded-2xl bg-[#101629] [html.light_&]:bg-white [html.light_&]:shadow-lg [html.light_&]:shadow-slate-200/50 border border-white/[0.09] [html.light_&]:border-slate-200/90 transition-all duration-300 hover:border-[#53f5dc]/35 [html.light_&]:hover:border-teal-500/40 hover:-translate-y-1 flex flex-col justify-between"
               >
                 <div>
-                  {/* Abstract CSS Art */}
+                  {/* Project Visual / Thumbnail */}
                   <div
                     className="relative h-40 sm:h-44 rounded-xl mb-6 overflow-hidden flex items-center justify-center border border-white/[0.06] [html.light_&]:border-slate-200 transition-transform duration-500 group-hover:scale-[1.01]"
                     style={{
                       background: "var(--project-art-bg, " + art.bgDark + ")",
                     }}
                   >
-                    {/* Dark Art Background Layer */}
-                    <div
-                      className="absolute inset-0 block [html.light_&]:hidden"
-                      style={{ background: art.bgDark }}
-                    />
-
-                    {/* Light Art Background Layer */}
-                    <div
-                      className="absolute inset-0 hidden [html.light_&]:block"
-                      style={{ background: art.bgLight }}
-                    />
-
-                    {/* Geometric Rotating/Angled Box Accent */}
-                    <div
-                      className="absolute w-48 h-48 rounded-[35%] pointer-events-none transition-transform duration-700 group-hover:rotate-45 block [html.light_&]:hidden"
-                      style={{
-                        border: `1px solid ${art.accentBorder}`,
-                        transform: "rotate(30deg)",
-                      }}
-                    />
-
-                    <div
-                      className="absolute w-48 h-48 rounded-[35%] pointer-events-none transition-transform duration-700 group-hover:rotate-45 hidden [html.light_&]:block"
-                      style={{
-                        border: `1.5px solid ${art.accentBorderLight}`,
-                        transform: "rotate(30deg)",
-                      }}
-                    />
-
-                    {/* Subtle Concentric Center Dot */}
-                    <div className="w-2 h-2 rounded-full bg-white/40 [html.light_&]:bg-slate-700/30 pointer-events-none z-10" />
-
-                    {/* Centered Art Label */}
-                    <span className="relative z-10 font-heading font-bold text-xl sm:text-2xl text-[#f5f7ff] [html.light_&]:text-[#0f172a] tracking-tight">
-                      {project.artLabel}
-                    </span>
+                    {project.thumbnailUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={project.thumbnailUrl}
+                        alt={project.title}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                    ) : (
+                      <>
+                        <div
+                          className="absolute inset-0 block [html.light_&]:hidden"
+                          style={{ background: art.bgDark }}
+                        />
+                        <div
+                          className="absolute inset-0 hidden [html.light_&]:block"
+                          style={{ background: art.bgLight }}
+                        />
+                        <div
+                          className="absolute w-48 h-48 rounded-[35%] pointer-events-none transition-transform duration-700 group-hover:rotate-45 block [html.light_&]:hidden"
+                          style={{
+                            border: `1px solid ${art.accentBorder}`,
+                            transform: "rotate(30deg)",
+                          }}
+                        />
+                        <div
+                          className="absolute w-48 h-48 rounded-[35%] pointer-events-none transition-transform duration-700 group-hover:rotate-45 hidden [html.light_&]:block"
+                          style={{
+                            border: `1.5px solid ${art.accentBorderLight}`,
+                            transform: "rotate(30deg)",
+                          }}
+                        />
+                        <div className="w-2 h-2 rounded-full bg-white/40 [html.light_&]:bg-slate-700/30 pointer-events-none z-10" />
+                        <span className="relative z-10 font-heading font-bold text-xl sm:text-2xl text-[#f5f7ff] [html.light_&]:text-[#0f172a] tracking-tight">
+                          {project.artLabel}
+                        </span>
+                      </>
+                    )}
                   </div>
 
                   {/* Title */}
@@ -137,16 +202,30 @@ export default function Portfolio() {
                   </p>
                 </div>
 
-                {/* Tech Tags */}
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] sm:text-[11px] font-medium text-[#cbd4f1] [html.light_&]:text-slate-700 px-2.5 py-1 rounded-full border border-white/[0.09] [html.light_&]:border-slate-200 bg-white/[0.02] [html.light_&]:bg-slate-100/90"
+                {/* Tech Tags & Direct View Link */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-[10px] sm:text-[11px] font-medium text-[#cbd4f1] [html.light_&]:text-slate-700 px-2.5 py-1 rounded-full border border-white/[0.09] [html.light_&]:border-slate-200 bg-white/[0.02] [html.light_&]:bg-slate-100/90"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-slate-950 font-bold text-xs shadow-md hover:opacity-95 transition-opacity shrink-0"
                     >
-                      {tag}
-                    </span>
-                  ))}
+                      View
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
             );

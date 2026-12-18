@@ -28,9 +28,9 @@ const STATUS_TABS: { value: "all" | EnquiryStatus; label: string }[] = [
 
 const STATUS_BADGE: Record<EnquiryStatus, string> = {
   new: "bg-[#2563eb] text-white",
-  read: "bg-slate-100 text-slate-700 border border-slate-200",
-  replied: "bg-emerald-100 text-emerald-700",
-  archived: "bg-slate-100 text-slate-500",
+  read: "bg-slate-700/70 text-slate-200 border border-white/10",
+  replied: "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30",
+  archived: "bg-white/5 text-slate-400 border border-white/10",
 };
 
 export default function EnquiriesPage() {
@@ -68,13 +68,11 @@ export default function EnquiriesPage() {
     });
     if (debouncedSearch) params.set("search", debouncedSearch);
 
-    const res = await adminFetch<{
+    return adminFetch<{
       success: true;
       data: EnquiryItem[];
       pagination: PaginationInfo;
     }>(`/api/v1/admin/enquiries?${params.toString()}`);
-
-    return res;
   }, [page, statusFilter, serviceFilter, sortOrder, debouncedSearch]);
 
   useEffect(() => {
@@ -126,10 +124,10 @@ export default function EnquiriesPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-heading text-2xl font-bold text-slate-900">
+          <h1 className="font-heading text-2xl font-bold text-white">
             Enquiries Inbox
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500">
+          <p className="text-xs sm:text-sm text-slate-400">
             Review and respond to incoming client project requests.
           </p>
         </div>
@@ -137,7 +135,7 @@ export default function EnquiriesPage() {
         <button
           type="button"
           onClick={() => void handleRefresh()}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-blue-300 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0d1836] border border-white/10 text-xs font-semibold text-slate-200 hover:border-blue-400/50 cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
           Refresh
@@ -145,7 +143,7 @@ export default function EnquiriesPage() {
       </div>
 
       {/* Filters */}
-      <div className="rounded-2xl bg-white border border-slate-200 p-4 space-y-3 shadow-xs">
+      <div className="rounded-2xl bg-[#0d1836] border border-white/10 p-4 space-y-3 shadow-lg">
         <div className="flex flex-wrap gap-2">
           {STATUS_TABS.map((tab) => (
             <button
@@ -158,7 +156,7 @@ export default function EnquiriesPage() {
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                 statusFilter === tab.value
                   ? "bg-[#2563eb] text-white"
-                  : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  : "bg-[#142249] text-slate-300 hover:bg-white/10"
               }`}
             >
               {tab.label}
@@ -174,7 +172,7 @@ export default function EnquiriesPage() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search name, email, or message..."
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#091229] pl-10 pr-3.5 py-2 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
             />
           </div>
 
@@ -185,7 +183,7 @@ export default function EnquiriesPage() {
                 setServiceFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-xs sm:text-sm text-white focus:border-blue-500 focus:outline-none"
             >
               <option value="all">All services</option>
               {SERVICE_OPTIONS.map((s) => (
@@ -200,7 +198,7 @@ export default function EnquiriesPage() {
             <select
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value as "newest" | "oldest")}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:border-blue-500 focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-xs sm:text-sm text-white focus:border-blue-500 focus:outline-none"
             >
               <option value="newest">Newest</option>
               <option value="oldest">Oldest</option>
@@ -210,20 +208,20 @@ export default function EnquiriesPage() {
       </div>
 
       {/* Table */}
-      <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden shadow-xs">
+      <div className="rounded-2xl bg-[#0d1836] border border-white/10 overflow-hidden shadow-lg">
         {loading ? (
-          <div className="p-10 text-center text-xs text-slate-500">
+          <div className="p-10 text-center text-xs text-slate-400">
             Loading enquiries...
           </div>
         ) : enquiries.length === 0 ? (
-          <div className="p-10 text-center text-xs text-slate-500">
+          <div className="p-10 text-center text-xs text-slate-400">
             No enquiries found.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] uppercase tracking-wider text-slate-500">
+                <tr className="border-b border-white/10 bg-[#091229] text-[11px] uppercase tracking-wider text-slate-400">
                   <th className="py-3 px-4">Client</th>
                   <th className="py-3 px-4">Service</th>
                   <th className="py-3 px-4">Message</th>
@@ -232,22 +230,22 @@ export default function EnquiriesPage() {
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
+              <tbody className="divide-y divide-white/10 text-xs sm:text-sm">
                 {enquiries.map((item) => (
                   <tr
                     key={item._id}
                     onClick={() => setSelected(item)}
-                    className="hover:bg-slate-50 cursor-pointer"
+                    className="hover:bg-white/[0.04] cursor-pointer"
                   >
                     <td className="py-3.5 px-4">
-                      <p className="font-semibold text-slate-800">{item.name}</p>
-                      <p className="text-xs text-slate-500">{item.email}</p>
+                      <p className="font-semibold text-white">{item.name}</p>
+                      <p className="text-xs text-slate-400">{item.email}</p>
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-slate-700">
+                    <td className="py-3.5 px-4 text-xs text-slate-300">
                       {item.service}
                     </td>
                     <td className="py-3.5 px-4 max-w-xs">
-                      <p className="truncate text-xs text-slate-500">
+                      <p className="truncate text-xs text-slate-400">
                         {item.message}
                       </p>
                     </td>
@@ -260,7 +258,7 @@ export default function EnquiriesPage() {
                         {item.status}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 text-xs text-slate-500 whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-xs text-slate-400 whitespace-nowrap">
                       {new Date(item.createdAt).toLocaleDateString()}
                     </td>
                     <td className="py-3.5 px-4 text-right">
@@ -271,7 +269,7 @@ export default function EnquiriesPage() {
                             e.stopPropagation();
                             setSelected(item);
                           }}
-                          className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-blue-600 cursor-pointer"
+                          className="p-1.5 rounded-lg border border-white/10 text-slate-300 hover:text-blue-400 cursor-pointer"
                           aria-label="View"
                         >
                           <Eye className="w-3.5 h-3.5" />
@@ -284,7 +282,7 @@ export default function EnquiriesPage() {
                               void handleDelete(item._id);
                             }
                           }}
-                          className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:text-rose-600 cursor-pointer"
+                          className="p-1.5 rounded-lg border border-white/10 text-slate-300 hover:text-rose-400 cursor-pointer"
                           aria-label="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -298,7 +296,7 @@ export default function EnquiriesPage() {
           </div>
         )}
 
-        <div className="px-4 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
+        <div className="px-4 py-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
           <span>
             Page {pagination.page} of {pagination.totalPages} ({pagination.total}{" "}
             total)
@@ -308,7 +306,7 @@ export default function EnquiriesPage() {
               type="button"
               disabled={pagination.page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-white/10 disabled:opacity-40 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               Prev
@@ -319,7 +317,7 @@ export default function EnquiriesPage() {
               onClick={() =>
                 setPage((p) => Math.min(pagination.totalPages, p + 1))
               }
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-white/10 disabled:opacity-40 cursor-pointer"
             >
               Next
               <ChevronRight className="w-3.5 h-3.5" />

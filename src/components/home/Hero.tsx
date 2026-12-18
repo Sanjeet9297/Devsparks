@@ -13,16 +13,62 @@ import {
 import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 
+function ReactIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-5 h-5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
+      <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
+      <ellipse cx="12" cy="12" rx="10" ry="4" />
+      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
+      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
+    </svg>
+  );
+}
+
+function NodeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7">
+      <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" />
+      <text x="12" y="14.5" textAnchor="middle" fontSize="7.5" fontWeight="bold" fill="currentColor" stroke="none">JS</text>
+    </svg>
+  );
+}
+
+function LaravelIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-5 h-5 text-rose-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M4 5l4-2 4 2v8l-4 2-4-2V5z" />
+      <path d="M12 13l4-2 4 2v4l-4 2-4-2v-4z" />
+      <path d="M8 7l4 2v6l-4 2" />
+    </svg>
+  );
+}
+
+function PhpIcon() {
+  return (
+    <span className="px-1.5 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/50 text-[10px] font-black italic text-indigo-300 leading-none shrink-0">
+      php
+    </span>
+  );
+}
+
+function MongoIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-5 h-5 text-emerald-500 shrink-0" fill="currentColor">
+      <path d="M12 2C9.2 6.2 7.5 9.8 7.5 13.2c0 3.2 1.9 5.6 4.1 6.7l.4 2.1h.4l.3-2.1c2.2-1.1 4-3.5 4-6.7C16.7 9.8 14.8 6.2 12 2z" />
+    </svg>
+  );
+}
+
 const TECH_BADGES_LEFT = [
-  { label: "React.js", color: "text-cyan-400", dot: "bg-cyan-400" },
-  { label: "Node.js", color: "text-emerald-400", dot: "bg-emerald-400" },
-  { label: "React Native", color: "text-sky-400", dot: "bg-sky-400" },
+  { label: "React.js", icon: ReactIcon, offset: "translate-x-2" },
+  { label: "Node.js", icon: NodeIcon, offset: "-translate-x-4" },
+  { label: "React Native", icon: ReactIcon, offset: "translate-x-0" },
 ];
 
 const TECH_BADGES_RIGHT = [
-  { label: "Laravel", color: "text-rose-400", dot: "bg-rose-400" },
-  { label: "PHP", color: "text-indigo-400", dot: "bg-indigo-400" },
-  { label: "MongoDB", color: "text-green-400", dot: "bg-green-400" },
+  { label: "Laravel", icon: LaravelIcon, offset: "translate-x-0" },
+  { label: "PHP", icon: PhpIcon, offset: "translate-x-4" },
+  { label: "MongoDB", icon: MongoIcon, offset: "-translate-x-1" },
 ];
 
 const TRUST_ITEMS = [
@@ -36,7 +82,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative pt-10 pb-14 md:pt-16 md:pb-16 overflow-hidden bg-[radial-gradient(ellipse_75%_60%_at_70%_40%,rgba(37,99,235,0.22),transparent_65%),radial-gradient(ellipse_45%_45%_at_90%_85%,rgba(249,115,22,0.22),transparent_60%)]"
+      className="relative pt-10 pb-14 md:pt-16 md:pb-16 overflow-hidden"
       aria-label="Hero Introduction"
     >
       {/* Left subtle dot matrix */}
@@ -87,7 +133,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Laptop + Floating Tech Badges */}
+          {/* Right Column: Laptop + Screen Logo + Floating Tech Badges */}
           <div className="lg:col-span-6 relative flex items-center justify-center py-4">
             {/* Cyan & Orange Glow */}
             <div className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-blue-500/25 blur-[90px] -z-10 pointer-events-none" />
@@ -96,33 +142,37 @@ export default function Hero() {
             <div className="relative w-full max-w-[540px] flex items-center justify-center">
               {/* Left Floating Tech Pills */}
               <div className="hidden sm:flex flex-col gap-3.5 absolute -left-2 lg:-left-4 top-6 z-20">
-                {TECH_BADGES_LEFT.map((tech, idx) => (
-                  <motion.div
-                    key={tech.label}
-                    animate={{ y: [0, -6, 0] }}
-                    transition={{
-                      duration: 3 + idx * 0.4,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0b1533]/90 backdrop-blur-md border border-white/15 shadow-xl ${
-                      idx === 1 ? "-translate-x-4" : ""
-                    }`}
-                  >
-                    <span className={`w-2.5 h-2.5 rounded-full ${tech.dot}`} />
-                    <span className={`text-xs font-bold ${tech.color}`}>
-                      {tech.label}
-                    </span>
-                  </motion.div>
-                ))}
+                {TECH_BADGES_LEFT.map((tech, idx) => {
+                  const Icon = tech.icon;
+                  return (
+                    <motion.div
+                      key={tech.label}
+                      animate={{ y: [0, -7, 0] }}
+                      transition={{
+                        duration: 3 + idx * 0.45,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0b1533]/90 backdrop-blur-md border border-white/15 shadow-xl ${tech.offset}`}
+                    >
+                      <Icon />
+                      <span className="text-xs font-semibold text-slate-100 whitespace-nowrap">
+                        {tech.label}
+                      </span>
+                    </motion.div>
+                  );
+                })}
               </div>
 
-              {/* Laptop Image */}
+              {/* Laptop Image + Screen Logo Overlay */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="relative w-[290px] sm:w-[400px] md:w-[440px] aspect-[16/11]"
+                animate={{ opacity: 1, y: [0, -6, 0] }}
+                transition={{
+                  opacity: { duration: 0.6 },
+                  y: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
+                }}
+                className="relative w-[300px] sm:w-[410px] md:w-[450px] aspect-[16/11]"
               >
                 <Image
                   src="/images/laptop.png"
@@ -131,29 +181,51 @@ export default function Hero() {
                   priority
                   className="object-contain drop-shadow-[0_20px_50px_rgba(37,99,235,0.45)]"
                 />
+
+                {/* DevSparks Logo centered on the laptop screen */}
+                <div
+                  className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none"
+                  style={{ paddingBottom: "22%", paddingLeft: "10%" }}
+                >
+                  <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/70 shadow-[0_0_25px_rgba(59,130,246,0.65)] mb-1.5">
+                    <Image
+                      src="/images/devsparks.jpg"
+                      alt="DevSparks Emblem"
+                      fill
+                      className="object-cover"
+                    />
+                  </div>
+                  <span className="font-heading font-bold text-sm sm:text-lg tracking-tight text-white drop-shadow-md leading-none">
+                    Dev<span className="text-[#f59e0b]">Sparks</span>
+                  </span>
+                  <span className="text-[8px] sm:text-[10px] text-slate-200/90 tracking-wider mt-0.5 drop-shadow">
+                    Code. Build. Create.
+                  </span>
+                </div>
               </motion.div>
 
               {/* Right Floating Tech Pills */}
               <div className="hidden sm:flex flex-col gap-3.5 absolute -right-2 lg:-right-3 top-8 z-20">
-                {TECH_BADGES_RIGHT.map((tech, idx) => (
-                  <motion.div
-                    key={tech.label}
-                    animate={{ y: [0, 6, 0] }}
-                    transition={{
-                      duration: 3.2 + idx * 0.4,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                    className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0b1533]/90 backdrop-blur-md border border-white/15 shadow-xl ${
-                      idx === 1 ? "translate-x-3" : ""
-                    }`}
-                  >
-                    <span className={`w-2.5 h-2.5 rounded-full ${tech.dot}`} />
-                    <span className={`text-xs font-bold ${tech.color}`}>
-                      {tech.label}
-                    </span>
-                  </motion.div>
-                ))}
+                {TECH_BADGES_RIGHT.map((tech, idx) => {
+                  const Icon = tech.icon;
+                  return (
+                    <motion.div
+                      key={tech.label}
+                      animate={{ y: [0, 7, 0] }}
+                      transition={{
+                        duration: 3.2 + idx * 0.45,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
+                      className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0b1533]/90 backdrop-blur-md border border-white/15 shadow-xl ${tech.offset}`}
+                    >
+                      <Icon />
+                      <span className="text-xs font-semibold text-slate-100 whitespace-nowrap">
+                        {tech.label}
+                      </span>
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
           </div>

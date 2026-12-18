@@ -65,17 +65,17 @@ export default function BlogsAdminPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-heading text-2xl font-bold text-slate-900">
-          Blogs & Articles
+        <h1 className="font-heading text-2xl font-bold text-white">
+          Blogs &amp; Articles
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500">
+        <p className="text-xs sm:text-sm text-slate-400">
           Write and publish engineering articles for DevSparks.
         </p>
       </div>
 
       <form
         onSubmit={handleCreate}
-        className="rounded-2xl bg-white border border-slate-200 p-5 shadow-xs space-y-3"
+        className="rounded-2xl bg-[#0d1836] border border-white/10 p-5 shadow-lg space-y-3"
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <input
@@ -84,14 +84,14 @@ export default function BlogsAdminPage() {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Article title..."
-            className="md:col-span-2 rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            className="md:col-span-2 rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
           />
           <input
             type="text"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             placeholder="Category"
-            className="rounded-xl border border-slate-200 px-3 py-2 text-sm"
+            className="rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
           />
         </div>
         <input
@@ -100,7 +100,7 @@ export default function BlogsAdminPage() {
           value={summary}
           onChange={(e) => setSummary(e.target.value)}
           placeholder="Short summary..."
-          className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+          className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
         />
         <textarea
           rows={3}
@@ -108,7 +108,7 @@ export default function BlogsAdminPage() {
           value={content}
           onChange={(e) => setContent(e.target.value)}
           placeholder="Article content (min 10 characters)..."
-          className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+          className="w-full rounded-xl border border-white/10 bg-[#091229] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
         />
         <button
           type="submit"
@@ -122,28 +122,28 @@ export default function BlogsAdminPage() {
 
       <div className="space-y-3">
         {loading ? (
-          <p className="text-xs text-slate-500">Loading blogs...</p>
+          <p className="text-xs text-slate-400">Loading blogs...</p>
         ) : blogs.length === 0 ? (
-          <p className="text-xs text-slate-500">No blog posts yet.</p>
+          <p className="text-xs text-slate-400">No blog posts yet.</p>
         ) : (
           blogs.map((b) => (
             <div
               key={b._id}
-              className="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs flex items-start justify-between gap-4"
+              className="rounded-2xl bg-[#0d1836] border border-white/10 p-4 shadow-lg flex items-start justify-between gap-4"
             >
               <div>
-                <span className="text-[11px] font-bold text-emerald-600 uppercase">
-                  {b.category} · {b.status}
+                <span className="text-[11px] font-bold text-emerald-400 uppercase">
+                  {b.category} &bull; {b.status}
                 </span>
-                <h3 className="font-heading font-bold text-base text-slate-900">
+                <h3 className="font-heading font-bold text-base text-white">
                   {b.title}
                 </h3>
-                <p className="text-xs text-slate-600 mt-1">{b.summary}</p>
+                <p className="text-xs text-slate-300 mt-1">{b.summary}</p>
               </div>
               <button
                 type="button"
                 onClick={() => void handleDelete(b._id)}
-                className="p-2 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer"
+                className="p-2 rounded-lg text-slate-400 hover:text-rose-400 cursor-pointer"
                 aria-label="Delete blog"
               >
                 <Trash2 className="w-4 h-4" />
