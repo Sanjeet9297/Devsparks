@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { projectsData } from "@/data/projects";
 import { API_BASE_URL, ProjectItem as AdminProjectItem } from "@/lib/adminApi";
 
 interface DisplayProject {
@@ -79,6 +78,7 @@ const artStyles: Record<
 
 export default function Portfolio() {
   const [liveProjects, setLiveProjects] = useState<DisplayProject[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -103,7 +103,10 @@ export default function Portfolio() {
         setLiveProjects(mapped);
       })
       .catch(() => {
-        // Fallback silently to default showcase cards
+        // Keep empty list if backend is unreachable
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
 
     return () => {
@@ -111,10 +114,7 @@ export default function Portfolio() {
     };
   }, []);
 
-  const displayedProjects: DisplayProject[] = [
-    ...liveProjects,
-    ...projectsData,
-  ];
+  const displayedProjects: DisplayProject[] = liveProjects;
 
   return (
     <section
@@ -134,8 +134,17 @@ export default function Portfolio() {
           subtitle="Here are the kinds of digital experiences we can help bring to life, along with live projects published from the DevSparks studio."
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {displayedProjects.map((project, idx) => {
+        {loading ? (
+          <div className="rounded-2xl border border-white/[0.08] [html.light_&]:border-slate-200 bg-[#101629]/60 [html.light_&]:bg-white p-12 text-center text-sm text-[#a3adc8] [html.light_&]:text-slate-500">
+            Loading projects...
+          </div>
+        ) : displayedProjects.length === 0 ? (
+          <div className="rounded-2xl border border-white/[0.08] [html.light_&]:border-slate-200 bg-[#101629]/60 [html.light_&]:bg-white p-12 text-center text-sm text-[#a3adc8] [html.light_&]:text-slate-500">
+            No live projects published yet.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {displayedProjects.map((project, idx) => {
             const art =
               artStyles[project.id] ||
               artStyles[ART_KEYS[idx % ART_KEYS.length]];
@@ -230,7 +239,8 @@ export default function Portfolio() {
               </div>
             );
           })}
-        </div>
+          </div>
+        )}
       </Container>
     </section>
   );
