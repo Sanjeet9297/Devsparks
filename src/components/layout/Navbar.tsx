@@ -2,17 +2,18 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Container from "@/components/ui/Container";
 import MobileMenu from "@/components/layout/MobileMenu";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navLinks = [
   { label: "Home", href: "/#home" },
-  { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
-  { label: "Our Work", href: "/#work" },
-  { label: "Process", href: "/#process" },
+  { label: "Projects", href: "/#work" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -25,8 +26,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      // Simple active link detection
-      const sections = ["home", "about", "services", "work", "process", "contact"];
+      const sections = ["home", "services", "work", "about", "contact"];
       const scrollPosition = window.scrollY + 120;
 
       for (const section of sections) {
@@ -51,29 +51,34 @@ export default function Navbar() {
       <header
         className={`sticky top-0 z-50 transition-all duration-300 border-b ${
           isScrolled
-            ? "bg-[#080b16]/90 backdrop-blur-xl border-white/[0.08] shadow-lg shadow-black/20"
-            : "bg-[#080b16]/75 backdrop-blur-md border-white/[0.05]"
+            ? "bg-[#060d20]/95 backdrop-blur-xl border-white/[0.08] shadow-lg shadow-black/30"
+            : "bg-[#060d20]/80 backdrop-blur-md border-white/[0.05]"
         }`}
       >
         <Container>
           <div className="h-[74px] sm:h-[78px] flex items-center justify-between gap-6">
-            {/* Logo */}
+            {/* Brand Logo */}
             <Link
               href="/#home"
-              className="group inline-flex items-center gap-2.5 font-bold text-xl sm:text-2xl tracking-tight text-[#f5f7ff]"
+              className="group inline-flex items-center gap-2.5 font-bold text-xl sm:text-2xl tracking-tight text-white"
               aria-label="DevSparks home"
             >
-              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#7886ff] to-[#53f5dc] flex items-center justify-center font-black text-[#071018] text-base shadow-[0_0_24px_rgba(83,245,220,0.3)] transition-transform duration-300 group-hover:scale-105">
-                D
+              <span className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/60 shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-transform duration-300 group-hover:scale-105">
+                <Image
+                  src="/images/devsparks.jpg"
+                  alt="DevSparks Logo"
+                  fill
+                  className="object-cover"
+                />
               </span>
               <span className="font-heading">
-                Dev<span className="text-[#53f5dc]">Sparks</span>
+                Dev<span className="text-[#f59e0b]">Sparks</span>
               </span>
             </Link>
 
             {/* Desktop Navigation */}
             <nav
-              className="hidden md:flex items-center gap-7 text-[13px] font-medium text-[#a3adc8]"
+              className="hidden md:flex items-center gap-7 text-[13px] font-medium text-slate-300"
               aria-label="Main navigation"
             >
               {navLinks.map((link) => {
@@ -83,13 +88,13 @@ export default function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`transition-colors duration-200 hover:text-[#53f5dc] relative py-1 ${
-                      isActive ? "text-[#53f5dc] font-semibold" : ""
+                    className={`transition-colors duration-200 hover:text-[#f59e0b] relative py-1 ${
+                      isActive ? "text-white font-semibold" : ""
                     }`}
                   >
                     {link.label}
                     {isActive && (
-                      <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#53f5dc] rounded-full" />
+                      <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#f59e0b] rounded-full" />
                     )}
                   </Link>
                 );
@@ -100,10 +105,10 @@ export default function Navbar() {
             <div className="flex items-center gap-2.5 sm:gap-3">
               <Link
                 href="/#contact"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#53f5dc] to-[#9ef9e9] px-4.5 py-2 text-xs sm:text-[13px] font-bold text-[#071018] shadow-[0_10px_25px_rgba(83,245,220,0.2)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(83,245,220,0.3)]"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#f59e0b]/70 bg-[#0d1733] px-5 py-2 text-xs sm:text-[13px] font-semibold text-white shadow-[0_0_20px_rgba(245,158,11,0.18)] transition-all duration-200 hover:bg-[#f59e0b]/15 hover:-translate-y-0.5"
               >
                 Let&apos;s talk
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#f59e0b]" />
               </Link>
 
               <ThemeToggle />
@@ -111,12 +116,12 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-white/[0.1] text-[#f5f7ff] hover:bg-white/[0.05] focus:outline-none focus:ring-2 focus:ring-[#53f5dc]"
+                className="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-white/[0.1] text-white hover:bg-white/[0.05] focus:outline-none focus:ring-2 focus:ring-[#f59e0b]"
                 aria-expanded={isMenuOpen}
                 aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
               >
                 {isMenuOpen ? (
-                  <X className="w-5 h-5 text-[#53f5dc]" />
+                  <X className="w-5 h-5 text-[#f59e0b]" />
                 ) : (
                   <Menu className="w-5 h-5" />
                 )}
@@ -134,4 +139,3 @@ export default function Navbar() {
     </>
   );
 }
-

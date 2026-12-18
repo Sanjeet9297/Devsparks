@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container";
 
@@ -32,11 +33,14 @@ export default function AboutPreview() {
               <div className="absolute w-[280px] h-[280px] rounded-full border border-[#53f5dc]/20 [html.light_&]:border-teal-500/40 pointer-events-none" />
               <div className="absolute w-[210px] h-[210px] rounded-full border border-[#9e8cff]/30 [html.light_&]:border-indigo-500/40 pointer-events-none" />
 
-              {/* Center Emblem */}
-              <div className="relative z-10 w-28 h-28 rounded-3xl bg-gradient-to-br from-[#7886ff] to-[#53f5dc] flex items-center justify-center -rotate-6 shadow-[0_0_60px_rgba(120,134,255,0.4)] [html.light_&]:shadow-[0_10px_35px_rgba(99,102,241,0.35)]">
-                <span className="font-heading font-black text-4xl sm:text-5xl text-[#071018] flex items-center">
-                  D<span className="text-[#f7fbff] text-2xl ml-0.5">✦</span>
-                </span>
+              {/* Center Emblem: Large DevSparks Logo */}
+              <div className="relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/70 shadow-[0_0_55px_rgba(245,158,11,0.35)] [html.light_&]:shadow-[0_12px_35px_rgba(245,158,11,0.28)]">
+                <Image
+                  src="/images/devsparks.jpg"
+                  alt="DevSparks Logo"
+                  fill
+                  className="object-cover"
+                />
               </div>
 
               {/* Mini Stat 1 (Top Left) */}

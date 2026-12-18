@@ -26,37 +26,75 @@ export default function ContactCTA() {
     }));
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
       setStatus("error");
       setErrorMessage("Please fill in all required fields.");
       return;
     }
 
+    if (trimmedName.length < 2) {
+      setStatus("error");
+      setErrorMessage("Name must be at least 2 characters.");
+      return;
+    }
+
     // Basic email check
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (!emailRegex.test(trimmedEmail)) {
       setStatus("error");
       setErrorMessage("Please provide a valid email address.");
       return;
     }
 
+    if (trimmedMessage.length < 10) {
+      setStatus("error");
+      setErrorMessage("Message must be at least 10 characters.");
+      return;
+    }
+
     setStatus("loading");
+    setErrorMessage("");
 
-    // Demo submission handling without page reload
-    setTimeout(() => {
+    try {
+      const apiBaseUrl =
+        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+      const response = await fetch(`${apiBaseUrl}/api/v1/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          service: formData.service,
+          message: trimmedMessage,
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+
+      if (!response.ok || !data?.success) {
+        throw new Error(
+          data?.message || "Something went wrong while sending your inquiry."
+        );
+      }
+
       setStatus("success");
-
-      // Also trigger mailto in client
-      const to = "hello@devsparks.in";
-      const subject = encodeURIComponent(`Project enquiry from ${formData.name}`);
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\nService: ${formData.service}\n\nProject details:\n${formData.message}`
+    } catch (error) {
+      setStatus("error");
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Unable to send your inquiry. Please try again."
       );
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-    }, 600);
+    }
   };
 
   return (
@@ -126,11 +164,11 @@ export default function ContactCTA() {
                 <div className="w-14 h-14 rounded-full bg-[#53f5dc]/15 border border-[#53f5dc]/40 flex items-center justify-center text-[#53f5dc] mb-4">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="font-heading text-2xl font-bold text-[#f5f7ff] mb-2">
-                  Message Prepared!
+                <h3 className="font-heading text-2xl font-bold text-[#f5f7ff] [html.light_&]:text-[#0f172a] mb-2">
+                  Inquiry Received!
                 </h3>
-                <p className="text-xs sm:text-sm text-[#a3adc8] max-w-md leading-relaxed mb-6">
-                  Thank you, <span className="text-[#f5f7ff] font-semibold">{formData.name}</span>! Your email client has been prompted with your message details. In production, this form connects directly to an Express API backend.
+                <p className="text-xs sm:text-sm text-[#a3adc8] [html.light_&]:text-slate-600 max-w-md leading-relaxed mb-6">
+                  Thank you, <span className="text-[#f5f7ff] [html.light_&]:text-[#0f172a] font-semibold">{formData.name}</span>! Your project details have been saved and our team will get back to you shortly.
                 </p>
                 <button
                   type="button"
@@ -246,12 +284,12 @@ export default function ContactCTA() {
                     disabled={status === "loading"}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#53f5dc] text-[#071018] font-bold text-xs sm:text-sm border border-[#53f5dc] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_rgba(83,245,220,0.25)] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
                   >
-                    {status === "loading" ? "Preparing..." : "Prepare email"}
+                    {status === "loading" ? "Sending..." : "Send inquiry"}
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
 
-                  <p className="mt-3 text-[10px] text-[#a3adc8]/80 leading-normal">
-                    This demo form opens your email app with a pre-filled message. It does not store or send data to a database.
+                  <p className="mt-3 text-[10px] text-[#a3adc8]/80 [html.light_&]:text-slate-500 leading-normal">
+                    We typically respond within 1 business day.
                   </p>
                 </div>
               </form>
