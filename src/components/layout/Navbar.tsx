@@ -3,43 +3,30 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Menu, X } from "lucide-react";
 import Container from "@/components/ui/Container";
 import MobileMenu from "@/components/layout/MobileMenu";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navLinks = [
-  { label: "Home", href: "/#home" },
-  { label: "Services", href: "/#services" },
-  { label: "Projects", href: "/#work" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/services" },
+  { label: "Projects", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const normalizedPath = pathname?.replace(/\/+$/, "") || "/";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-
-      const sections = ["home", "services", "work", "about", "contact"];
-      const scrollPosition = window.scrollY + 120;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -59,7 +46,7 @@ export default function Navbar() {
           <div className="h-[74px] sm:h-[78px] flex items-center justify-between gap-6">
             {/* Brand Logo */}
             <Link
-              href="/#home"
+              href="/"
               className="group inline-flex items-center gap-2.5 font-bold text-xl sm:text-2xl tracking-tight text-white [html.light_&]:text-slate-900"
               aria-label="DevSparks home"
             >
@@ -82,8 +69,10 @@ export default function Navbar() {
               aria-label="Main navigation"
             >
               {navLinks.map((link) => {
-                const sectionId = link.href.replace("/#", "");
-                const isActive = activeSection === sectionId;
+                const isActive =
+                  link.href === "/"
+                    ? normalizedPath === "/"
+                    : normalizedPath === link.href;
                 return (
                   <Link
                     key={link.href}
@@ -104,7 +93,7 @@ export default function Navbar() {
             {/* Desktop CTA, Theme Toggle & Mobile Toggle */}
             <div className="flex items-center gap-2.5 sm:gap-3">
               <Link
-                href="/#contact"
+                href="/contact"
                 className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#f59e0b]/70 bg-[#0d1733] [html.light_&]:bg-amber-50 px-5 py-2 text-xs sm:text-[13px] font-semibold text-white [html.light_&]:text-slate-900 shadow-[0_0_20px_rgba(245,158,11,0.18)] transition-all duration-200 hover:bg-[#f59e0b]/15 hover:-translate-y-0.5"
               >
                 Let&apos;s talk

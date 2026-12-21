@@ -76,9 +76,22 @@ const artStyles: Record<
   },
 };
 
+const PROJECTS_CACHE_KEY = "devsparks_public_projects_v1";
+
 export default function Portfolio() {
-  const [liveProjects, setLiveProjects] = useState<DisplayProject[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [liveProjects, setLiveProjects] = useState<DisplayProject[]>(() => {
+    if (typeof window === "undefined") return [];
+    try {
+      const cached = localStorage.getItem(PROJECTS_CACHE_KEY);
+      return cached ? (JSON.parse(cached) as DisplayProject[]) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [loading, setLoading] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true;
+    return !localStorage.getItem(PROJECTS_CACHE_KEY);
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -101,9 +114,14 @@ export default function Portfolio() {
           liveUrl: item.liveUrl,
         }));
         setLiveProjects(mapped);
+        try {
+          localStorage.setItem(PROJECTS_CACHE_KEY, JSON.stringify(mapped));
+        } catch {
+          // Ignore storage quota errors (e.g., large base64 thumbnails)
+        }
       })
       .catch(() => {
-        // Keep empty list if backend is unreachable
+        // Keep cached/empty list if backend is unreachable
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -134,9 +152,19 @@ export default function Portfolio() {
           subtitle="Here are the kinds of digital experiences we can help bring to life, along with live projects published from the DevSparks studio."
         />
 
-        {loading ? (
-          <div className="rounded-2xl border border-white/[0.08] [html.light_&]:border-slate-200 bg-[#101629]/60 [html.light_&]:bg-white p-12 text-center text-sm text-[#a3adc8] [html.light_&]:text-slate-500">
-            Loading projects...
+        {loading && displayedProjects.length === 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[0, 1].map((skeleton) => (
+              <div
+                key={skeleton}
+                className="p-6 sm:p-7 rounded-2xl bg-[#101629] [html.light_&]:bg-white border border-white/[0.09] [html.light_&]:border-slate-200 animate-pulse space-y-4"
+              >
+                <div className="h-40 sm:h-44 rounded-xl bg-white/[0.06] [html.light_&]:bg-slate-200" />
+                <div className="h-5 w-1/2 rounded bg-white/[0.08] [html.light_&]:bg-slate-200" />
+                <div className="h-3.5 w-full rounded bg-white/[0.05] [html.light_&]:bg-slate-100" />
+                <div className="h-3.5 w-3/4 rounded bg-white/[0.05] [html.light_&]:bg-slate-100" />
+              </div>
+            ))}
           </div>
         ) : displayedProjects.length === 0 ? (
           <div className="rounded-2xl border border-white/[0.08] [html.light_&]:border-slate-200 bg-[#101629]/60 [html.light_&]:bg-white p-12 text-center text-sm text-[#a3adc8] [html.light_&]:text-slate-500">

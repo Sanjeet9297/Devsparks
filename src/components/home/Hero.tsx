@@ -118,14 +118,14 @@ export default function Hero() {
 
             <div className="flex flex-wrap items-center gap-3.5 mb-8">
               <Link
-                href="#work"
+                href="/portfolio"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-slate-950 font-bold text-sm shadow-[0_10px_28px_rgba(245,158,11,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(245,158,11,0.45)]"
               >
                 Explore Projects
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
-                href="#services"
+                href="/services"
                 className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#0c1631]/80 [html.light_&]:bg-white text-white [html.light_&]:text-slate-800 font-semibold text-sm border border-white/25 [html.light_&]:border-slate-300 transition-all duration-200 hover:bg-white/10 hover:-translate-y-0.5"
               >
                 Our Services

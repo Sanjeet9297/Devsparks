@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Clock, Users } from "lucide-react";
 import {
   EnquiryItem,
   formatRelativeTime,
@@ -15,10 +15,10 @@ interface RecentEnquiriesProps {
 }
 
 const AVATAR_COLORS = [
-  "bg-blue-500/20 text-blue-300 border border-blue-400/30",
-  "bg-purple-500/20 text-purple-300 border border-purple-400/30",
-  "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30",
-  "bg-amber-500/20 text-amber-300 border border-amber-400/30",
+  "bg-[#2563eb] text-white",
+  "bg-[#7c3aed] text-white",
+  "bg-[#059669] text-white",
+  "bg-[#ea580c] text-white",
 ];
 
 export default function RecentEnquiries({
@@ -26,11 +26,14 @@ export default function RecentEnquiries({
   onSelect,
 }: RecentEnquiriesProps) {
   return (
-    <div className="rounded-2xl bg-[#0d1836] border border-white/10 p-5 shadow-lg flex flex-col h-full">
+    <div className="rounded-2xl bg-[#0a142e]/85 backdrop-blur-md border border-blue-400/20 p-5 shadow-xl flex flex-col h-full">
       <div className="flex items-center justify-between gap-2 mb-4">
-        <h2 className="font-heading font-bold text-base text-white">
-          Recent Enquiries
-        </h2>
+        <div className="flex items-center gap-2">
+          <Users className="w-4 h-4 text-blue-400" />
+          <h2 className="font-heading font-bold text-base text-white">
+            Recent Enquiries
+          </h2>
+        </div>
 
         <Link
           href="/admin/enquiries"
@@ -56,7 +59,7 @@ export default function RecentEnquiries({
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span
-                  className={`w-9 h-9 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
+                  className={`w-10 h-10 rounded-full text-xs font-bold flex items-center justify-center shrink-0 shadow-md ${
                     AVATAR_COLORS[idx % AVATAR_COLORS.length]
                   }`}
                 >
@@ -72,7 +75,8 @@ export default function RecentEnquiries({
                 </div>
               </div>
 
-              <span className="text-[11px] text-slate-400 shrink-0">
+              <span className="inline-flex items-center gap-1 text-[11px] text-slate-400 shrink-0">
+                <Clock className="w-3 h-3" />
                 {formatRelativeTime(item.createdAt)}
               </span>
             </button>

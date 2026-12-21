@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import Services from "@/components/home/Services";
-import Process from "@/components/home/Process";
-import ContactCTA from "@/components/home/ContactCTA";
 
 export const metadata: Metadata = {
   title: "Services — DevSparks",
@@ -29,8 +27,6 @@ export default function ServicesPage() {
       </Container>
 
       <Services />
-      <Process />
-      <ContactCTA />
     </div>
   );
 }

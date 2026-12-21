@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import {
   Briefcase,
+  Calendar,
+  Eye,
   FileText,
-  Mail,
   Users,
 } from "lucide-react";
 import StatCard from "@/components/admin/StatCard";
@@ -19,40 +21,55 @@ import {
   EnquiryItem,
   EnquiryStatus,
   adminFetch,
-  getInitials,
+  getCachedAdminUser,
 } from "@/lib/adminApi";
 
+const DASHBOARD_CACHE_KEY = "devsparks_admin_dashboard_v1";
+
 export default function AdminDashboardPage() {
-  const [user, setUser] = useState<AdminUser | null>(null);
-  const [overview, setOverview] = useState<DashboardOverview | null>(null);
+  const [user] = useState<AdminUser | null>(() => getCachedAdminUser());
+  const [overview, setOverview] = useState<DashboardOverview | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const cached = sessionStorage.getItem(DASHBOARD_CACHE_KEY);
+      return cached ? (JSON.parse(cached) as DashboardOverview) : null;
+    } catch {
+      return null;
+    }
+  });
   const [dateRange, setDateRange] = useState("30d");
   const [selectedEnquiry, setSelectedEnquiry] = useState<EnquiryItem | null>(
     null
   );
 
   const reloadOverview = useCallback(async () => {
-    const [meRes, dashRes] = await Promise.all([
-      adminFetch<{ success: true; data: { user: AdminUser } }>("/api/v1/auth/me"),
-      adminFetch<{ success: true; data: DashboardOverview }>(
-        "/api/v1/admin/dashboard"
-      ),
-    ]);
-    setUser(meRes.data.user);
+    const dashRes = await adminFetch<{ success: true; data: DashboardOverview }>(
+      "/api/v1/admin/dashboard"
+    );
     setOverview(dashRes.data);
+    try {
+      sessionStorage.setItem(DASHBOARD_CACHE_KEY, JSON.stringify(dashRes.data));
+    } catch {
+      // Ignore storage errors
+    }
   }, []);
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([
-      adminFetch<{ success: true; data: { user: AdminUser } }>("/api/v1/auth/me"),
-      adminFetch<{ success: true; data: DashboardOverview }>(
-        "/api/v1/admin/dashboard"
-      ),
-    ])
-      .then(([meRes, dashRes]) => {
+    adminFetch<{ success: true; data: DashboardOverview }>(
+      "/api/v1/admin/dashboard"
+    )
+      .then((dashRes) => {
         if (cancelled) return;
-        setUser(meRes.data.user);
         setOverview(dashRes.data);
+        try {
+          sessionStorage.setItem(
+            DASHBOARD_CACHE_KEY,
+            JSON.stringify(dashRes.data)
+          );
+        } catch {
+          // Ignore storage errors
+        }
       })
       .catch(() => {
         // Handled by AdminLayout auth guard
@@ -93,53 +110,64 @@ export default function AdminDashboardPage() {
       {/* Greeting Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <span className="w-11 h-11 rounded-full bg-gradient-to-br from-[#2563eb] to-[#f59e0b] text-white font-bold text-sm flex items-center justify-center shrink-0">
-            {getInitials(user?.name || "Sanjeet Kumar")}
+          <span className="relative w-12 h-12 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/75 shadow-[0_0_20px_rgba(245,158,11,0.3)] shrink-0">
+            <Image
+              src="/images/devsparks.jpg"
+              alt="DevSparks"
+              fill
+              className="object-cover"
+            />
           </span>
           <div>
             <h1 className="font-heading text-2xl font-bold text-white">
-              Dashboard
+              Welcome back, {firstName}! 👋
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Welcome back, {firstName}! Here&apos;s what&apos;s happening with DevSparks.
+            <p className="text-xs sm:text-sm text-slate-300/80">
+              Here&apos;s what&apos;s happening with DevSparks today.
             </p>
           </div>
         </div>
 
-        <select
-          value={dateRange}
-          onChange={(e) => setDateRange(e.target.value)}
-          aria-label="Date range"
-          className="self-start sm:self-auto rounded-xl bg-[#0d1836] border border-white/10 px-3.5 py-2 text-xs font-semibold text-slate-200 focus:outline-none cursor-pointer"
-        >
-          <option value="7d">Last 7 Days</option>
-          <option value="30d">Last 30 Days</option>
-          <option value="90d">Last 90 Days</option>
-        </select>
+        <div className="self-start sm:self-auto inline-flex items-center gap-2 rounded-xl bg-[#0a142e]/85 border border-white/15 px-3.5 py-2">
+          <Calendar className="w-3.5 h-3.5 text-slate-300" />
+          <select
+            value={dateRange}
+            onChange={(e) => setDateRange(e.target.value)}
+            aria-label="Date range"
+            className="text-xs font-semibold text-slate-200 bg-transparent focus:outline-none cursor-pointer"
+          >
+            <option value="7d" className="bg-[#0a142e]">Last 7 Days</option>
+            <option value="30d" className="bg-[#0a142e]">Last 30 Days</option>
+            <option value="90d" className="bg-[#0a142e]">Last 90 Days</option>
+          </select>
+        </div>
       </div>
 
-      {/* 4 Gradient KPI Cards */}
+      {/* 4 Clickable Gradient KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <StatCard
           title="Total Enquiries"
           value={counts ? counts.totalEnquiries : "—"}
-          subtitle="All time"
+          subtitle="↑ All time enquiries"
           icon={Users}
           variant="blue"
+          href="/admin/enquiries"
         />
         <StatCard
           title="Total Projects"
           value={counts ? counts.totalProjects : "—"}
-          subtitle="Portfolio"
+          subtitle="Portfolio items"
           icon={Briefcase}
           variant="purple"
+          href="/admin/projects"
         />
         <StatCard
           title="New Enquiries"
           value={counts ? counts.newEnquiries : "—"}
           subtitle="Needs review"
-          icon={Mail}
+          icon={Eye}
           variant="green"
+          href="/admin/enquiries"
         />
         <StatCard
           title="Total Blogs"
@@ -147,6 +175,7 @@ export default function AdminDashboardPage() {
           subtitle="Published & draft"
           icon={FileText}
           variant="orange"
+          href="/admin/blogs"
         />
       </div>
 

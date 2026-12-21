@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import Portfolio from "@/components/home/Portfolio";
-import ContactCTA from "@/components/home/ContactCTA";
 
 export const metadata: Metadata = {
   title: "Our Work & Concepts — DevSparks",
@@ -28,7 +27,6 @@ export default function PortfolioPage() {
       </Container>
 
       <Portfolio />
-      <ContactCTA />
     </div>
   );
 }

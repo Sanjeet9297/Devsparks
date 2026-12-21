@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import ContactCTA from "@/components/home/ContactCTA";
-import FAQ from "@/components/home/FAQ";
 
 export const metadata: Metadata = {
   title: "Contact DevSparks — Start a Project",
@@ -28,7 +27,6 @@ export default function ContactPage() {
       </Container>
 
       <ContactCTA />
-      <FAQ />
     </div>
   );
 }

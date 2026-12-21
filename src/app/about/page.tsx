@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import AboutPreview from "@/components/home/AboutPreview";
-import Technologies from "@/components/home/Technologies";
-import ContactCTA from "@/components/home/ContactCTA";
 
 export const metadata: Metadata = {
   title: "About Us — DevSparks",
@@ -31,8 +29,6 @@ export default function AboutPage() {
       </Container>
 
       <AboutPreview />
-      <Technologies />
-      <ContactCTA />
     </div>
   );
 }

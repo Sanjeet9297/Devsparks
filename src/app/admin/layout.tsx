@@ -22,7 +22,8 @@ export default function AdminLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const isLoginPage = pathname === "/admin/login";
+  const normalizedPath = pathname?.replace(/\/+$/, "") || "";
+  const isLoginPage = normalizedPath === "/admin/login";
 
   const [user, setUser] = useState<AdminUser | null>(() =>
     getCachedAdminUser()
@@ -84,7 +85,12 @@ export default function AdminLayout({
   }
 
   return (
-    <div className="min-h-screen flex bg-[#070f23] text-slate-100">
+    <div className="h-screen flex bg-[#050c1f] text-slate-100 relative overflow-hidden">
+      {/* Ambient Blue & Orange Glow Streaks */}
+      <div className="fixed -top-24 right-1/4 w-[480px] h-[480px] rounded-full bg-blue-600/20 blur-[130px] pointer-events-none" />
+      <div className="fixed top-1/3 -right-24 w-[420px] h-[420px] rounded-full bg-orange-500/20 blur-[130px] pointer-events-none" />
+      <div className="fixed -bottom-24 right-1/3 w-[380px] h-[380px] rounded-full bg-orange-500/15 blur-[120px] pointer-events-none" />
+
       <AdminSidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -92,7 +98,7 @@ export default function AdminLayout({
         unreadEnquiries={unreadEnquiries}
       />
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto relative z-10">
         <AdminTopbar
           user={user}
           unreadEnquiries={unreadEnquiries}
