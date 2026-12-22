@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy — DevSparks",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy Policy",
   description: "DevSparks privacy policy and data protection guidelines.",
-};
+  path: "/privacy-policy",
+});
 
 export default function PrivacyPolicyPage() {
   return (

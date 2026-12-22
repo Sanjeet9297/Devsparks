@@ -34,22 +34,22 @@ export default function Footer() {
 
             {/* Navigation & Social Links */}
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-xs sm:text-[13px] text-[#a3adc8] [html.light_&]:text-slate-600">
-              <Link href="/#home" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
+              <Link href="/" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
                 Home
               </Link>
-              <Link href="/#about" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
+              <Link href="/about" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
                 About
               </Link>
-              <Link href="/#services" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
+              <Link href="/services" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
                 Services
               </Link>
-              <Link href="/#work" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
-                Our Work
+              <Link href="/portfolio" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
+                Projects
               </Link>
-              <Link href="/#faq" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
-                FAQ
+              <Link href="/blog" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
+                Blog
               </Link>
-              <Link href="/#contact" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
+              <Link href="/contact" className="hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors">
                 Contact
               </Link>
               <a

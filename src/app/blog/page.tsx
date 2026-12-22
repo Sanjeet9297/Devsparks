@@ -2,12 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_NAME, SITE_URL, buildPageMetadata, canonicalUrl } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog & Insights — DevSparks",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Blog & Engineering Insights",
   description:
-    "Engineering insights, UI/UX architecture breakdowns, and tech thoughts from the DevSparks team.",
-};
+    "Engineering insights, Next.js & React architecture breakdowns, UI/UX patterns, and AI integration guides from the DevSparks team.",
+  path: "/blog",
+  keywords: [
+    "Next.js Development",
+    "React vs Next.js",
+    "Custom Software Development",
+    "Web Development Blog India",
+  ],
+});
 
 const articles = [
   {
@@ -33,9 +42,44 @@ const articles = [
   },
 ];
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Blog",
+      item: canonicalUrl("/blog"),
+    },
+  ],
+};
+
+const blogSchema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "DevSparks Engineering Blog",
+  url: canonicalUrl("/blog"),
+  publisher: {
+    "@type": "Organization",
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+  blogPost: articles.map((article) => ({
+    "@type": "Article",
+    headline: article.title,
+    description: article.summary,
+    articleSection: article.category,
+    author: { "@type": "Organization", name: SITE_NAME },
+  })),
+};
+
 export default function BlogPage() {
   return (
     <div className="py-12 sm:py-16">
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={blogSchema} />
       <Container>
         <div className="max-w-2xl mb-12">
           <span className="text-[#53f5dc] text-[11px] font-extrabold uppercase tracking-[2.1px] block mb-3">
@@ -70,8 +114,8 @@ export default function BlogPage() {
               </div>
 
               <Link
-                href="#contact"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#53f5dc] hover:text-[#9ef9e9] transition-colors"
+                href="/contact"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#53f5dc] [html.light_&]:text-teal-700 hover:text-[#9ef9e9] transition-colors"
               >
                 Discuss this topic
                 <ArrowUpRight className="w-3.5 h-3.5" />

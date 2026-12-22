@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Terms of Service — DevSparks",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms of Service",
   description: "DevSparks terms of service and client collaboration agreement.",
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (

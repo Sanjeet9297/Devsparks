@@ -1,16 +1,40 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import ContactCTA from "@/components/home/ContactCTA";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildPageMetadata, canonicalUrl } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact DevSparks — Start a Project",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact DevSparks | Get a Free Project Quote",
   description:
-    "Get in touch with DevSparks to discuss your web, mobile, AI, or software development project.",
+    "Contact DevSparks for website development, mobile app development, AI automation, or custom software quotes in India and worldwide.",
+  path: "/contact",
+  keywords: [
+    "Contact DevSparks",
+    "Website Development Quote India",
+    "Hire Next.js Developer",
+    "Freelance Web Developer",
+  ],
+});
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: canonicalUrl("/") },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Contact",
+      item: canonicalUrl("/contact"),
+    },
+  ],
 };
 
 export default function ContactPage() {
   return (
     <div className="pt-8 pb-16">
+      <JsonLd data={breadcrumbSchema} />
       <Container className="mb-6">
         <div className="max-w-2xl">
           <span className="text-[#53f5dc] text-[11px] font-extrabold uppercase tracking-[2.1px] block mb-3">

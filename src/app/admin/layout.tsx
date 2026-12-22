@@ -43,6 +43,14 @@ export default function AdminLayout({
   useEffect(() => {
     if (isLoginPage) return;
 
+    let meta = document.querySelector('meta[name="robots"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "robots");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", "noindex, nofollow");
+
     const token = getAdminToken();
     if (!token) {
       router.replace("/admin/login");
