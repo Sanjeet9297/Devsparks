@@ -1,74 +1,118 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowRight, Minus, Plus } from "lucide-react";
 import Container from "@/components/ui/Container";
-import SectionHeading from "@/components/ui/SectionHeading";
-import { faqData } from "@/data/faq";
+import { useSiteContent } from "@/lib/siteContent";
 
 export default function FAQ() {
-  const [openId, setOpenId] = useState<string | null>(null);
-
-  const toggleItem = (id: string) => {
-    setOpenId(openId === id ? null : id);
-  };
+  const site = useSiteContent();
+  const faqs = site.faqs || [];
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="py-20 md:py-28 border-t border-white/[0.08] relative">
-      <Container>
-        <SectionHeading
-          kicker="Questions, answered"
-          title={
-            <>
-              Before we get{" "}
-              <span className="text-gradient">started.</span>
-            </>
-          }
-          subtitle="A few useful things to know before you reach out."
-        />
+    <section
+      id="faq"
+      className="py-14 md:py-20 border-t border-white/[0.08] [html.light_&]:border-slate-200 relative overflow-hidden bg-[#030817] [html.light_&]:bg-transparent"
+    >
+      {/* Ambient blue & orange glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [html.light_&]:hidden"
+      >
+        <div className="absolute -left-24 top-10 w-80 h-80 rounded-full bg-blue-600/15 blur-[120px]" />
+        <div className="absolute right-0 bottom-0 w-96 h-96 rounded-full bg-orange-500/15 blur-[130px]" />
+      </div>
 
-        <div className="max-w-[820px] mx-auto divide-y divide-white/[0.08] [html.light_&]:divide-slate-200 border-b border-white/[0.08] [html.light_&]:border-slate-200">
-          {faqData.map((item) => {
-            const isOpen = openId === item.id;
-            return (
-              <div key={item.id} className="transition-colors">
-                <button
-                  type="button"
-                  onClick={() => toggleItem(item.id)}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${item.id}`}
-                  className="w-full py-5 sm:py-6 flex items-center justify-between gap-4 text-left font-heading font-semibold text-base sm:text-lg text-[#f5f7ff] [html.light_&]:text-[#0f172a] hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#53f5dc] rounded-lg"
-                >
-                  <span>{item.question}</span>
-                  <span
-                    className={`shrink-0 w-7 h-7 rounded-full border border-white/[0.1] [html.light_&]:border-slate-300 flex items-center justify-center text-[#53f5dc] [html.light_&]:text-teal-600 transition-transform duration-300 ${
-                      isOpen ? "rotate-45 bg-[#53f5dc]/15 [html.light_&]:bg-teal-50 border-[#53f5dc]/40" : ""
+      <Container>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Left Accordion */}
+          <div className="lg:col-span-7">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-white [html.light_&]:text-slate-900 leading-[1.12] mb-3">
+              Frequently Asked{" "}
+              <span className="text-[#f59e0b]">Questions</span>
+            </h1>
+            <p className="text-sm sm:text-base text-[#a3adc8] [html.light_&]:text-slate-600 mb-8 max-w-xl">
+              Find quick answers to common questions about our services.
+            </p>
+
+            <div className="space-y-3">
+              {faqs.map((item, idx) => {
+                const isOpen = openIndex === idx;
+                return (
+                  <div
+                    key={`${item.question}-${idx}`}
+                    className={`rounded-xl bg-[#07112b]/85 [html.light_&]:bg-white border transition-colors ${
+                      isOpen
+                        ? "border-blue-400/45 [html.light_&]:border-blue-400"
+                        : "border-blue-400/20 [html.light_&]:border-slate-200 hover:border-blue-400/35"
                     }`}
                   >
-                    <Plus className="w-4 h-4" />
-                  </span>
-                </button>
+                    <button
+                      type="button"
+                      onClick={() => setOpenIndex(isOpen ? null : idx)}
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                    >
+                      <span className="font-heading font-semibold text-sm sm:text-base text-white [html.light_&]:text-slate-900">
+                        {item.question}
+                      </span>
+                      <span className="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+                        {isOpen ? (
+                          <Minus className="w-4 h-4" />
+                        ) : (
+                          <Plus className="w-4 h-4" />
+                        )}
+                      </span>
+                    </button>
 
-                <div
-                  id={`faq-answer-${item.id}`}
-                  className={`grid transition-all duration-300 ease-in-out ${
-                    isOpen
-                      ? "grid-rows-[1fr] opacity-100 pb-5 sm:pb-6"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="text-xs sm:text-[13px] text-[#a3adc8] [html.light_&]:text-slate-600 leading-relaxed pr-6 sm:pr-10">
-                      {item.answer}
-                    </p>
+                    {isOpen && (
+                      <div className="px-5 pb-4 text-xs sm:text-sm text-[#b7c1db] [html.light_&]:text-slate-600 leading-relaxed border-t border-white/[0.06] [html.light_&]:border-slate-100 pt-3">
+                        {item.answer}
+                      </div>
+                    )}
                   </div>
-                </div>
-              </div>
-            );
-          })}
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right 3D Question Mark Artwork + Help Card */}
+          <div className="lg:col-span-5 flex flex-col justify-between items-center gap-6">
+            <div className="neon-blend-frame relative w-full max-w-[440px] flex-1 min-h-[260px]">
+              <Image
+                src="/images/faq.jpeg"
+                alt="DevSparks Frequently Asked Questions"
+                fill
+                sizes="(max-width: 768px) 100vw, 440px"
+                className="object-cover object-center mix-blend-lighten [html.light_&]:mix-blend-normal"
+              />
+              {/* Edge vignette so zero rectangular border is visible */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_38%,#030817_92%)] [html.light_&]:hidden"
+              />
+            </div>
+
+            <div className="w-full max-w-[440px] rounded-2xl bg-[#07112b]/90 [html.light_&]:bg-white border border-blue-400/25 [html.light_&]:border-slate-200 p-6 sm:p-7 text-center shadow-[0_15px_40px_rgba(0,0,0,0.35)] [html.light_&]:shadow-lg backdrop-blur-xl">
+              <h2 className="font-heading text-lg sm:text-xl font-bold text-white [html.light_&]:text-slate-900 mb-1.5">
+                Still have questions?
+              </h2>
+              <p className="text-xs sm:text-sm text-[#a3adc8] [html.light_&]:text-slate-600 mb-5">
+                We&apos;re here to help!
+              </p>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-slate-950 font-bold text-xs sm:text-sm shadow-[0_10px_24px_rgba(245,158,11,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(245,158,11,0.45)]"
+              >
+                Contact Us
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
         </div>
       </Container>
     </section>
   );
 }
-

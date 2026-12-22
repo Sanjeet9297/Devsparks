@@ -89,8 +89,30 @@ export interface SiteSettingsItem {
   siteName: string;
   tagline: string;
   contactEmail: string;
+  contactPhone?: string;
+  contactLocation?: string;
   instagram: string;
+  linkedinUrl?: string;
+  githubUrl?: string;
   maintenanceMode: boolean;
+
+  heroTitle?: string;
+  heroHighlight?: string;
+  heroSubtitle?: string;
+  heroImageUrl?: string;
+  heroPrimaryCta?: string;
+  heroSecondaryCta?: string;
+
+  stats?: { value: string; label: string }[];
+
+  aboutTitle?: string;
+  aboutSubtitle?: string;
+  aboutStory?: string;
+  aboutImageUrl?: string;
+  missionText?: string;
+  visionText?: string;
+
+  faqs?: { question: string; answer: string }[];
 }
 
 export interface DashboardOverview {

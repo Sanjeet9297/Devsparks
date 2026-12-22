@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #080b16;
-  --panel: #101629;
-  --panel2: #0d1222;
+  --bg: #040918;
+  --panel: #0a142e;
+  --panel2: #071026;
   --ink: #f5f7ff;
   --muted: #a3adc8;
   --cyan: #53f5dc;
@@ -50,10 +50,10 @@ body::before {
   z-index: -1;
   animation: devsparks-ambient-pulse 9s ease-in-out infinite;
   background:
-    radial-gradient(ellipse 65% 55% at 75% 18%, rgba(37, 99, 235, 0.28), transparent 62%),
-    radial-gradient(ellipse 50% 45% at 88% 48%, rgba(249, 115, 22, 0.22), transparent 58%),
-    radial-gradient(ellipse 55% 50% at 15% 65%, rgba(37, 99, 235, 0.22), transparent 60%),
-    radial-gradient(ellipse 45% 40% at 80% 88%, rgba(245, 158, 11, 0.18), transparent 58%);
+    radial-gradient(ellipse 65% 55% at 78% 18%, rgba(37, 99, 235, 0.38), transparent 62%),
+    radial-gradient(ellipse 52% 45% at 90% 45%, rgba(249, 115, 22, 0.30), transparent 58%),
+    radial-gradient(ellipse 55% 50% at 12% 65%, rgba(37, 99, 235, 0.28), transparent 60%),
+    radial-gradient(ellipse 48% 42% at 82% 88%, rgba(245, 158, 11, 0.24), transparent 58%);
 }
 
 h1, h2, h3, h4, .font-heading {
@@ -545,4 +545,32 @@ html.light button[aria-label*="theme"] {
   background-color: rgba(0, 0, 0, 0.05) !important;
   border-color: rgba(0, 0, 0, 0.12) !important;
   color: #0f172a !important;
+}
+
+/* Adaptive image container: seamless radial blend in dark mode, clean rounded showcase card in light mode */
+.neon-blend-frame {
+  -webkit-mask-image: radial-gradient(
+    ellipse 68% 66% at 50% 50%,
+    #000 34%,
+    rgba(0, 0, 0, 0.72) 56%,
+    rgba(0, 0, 0, 0.24) 76%,
+    transparent 94%
+  );
+  mask-image: radial-gradient(
+    ellipse 68% 66% at 50% 50%,
+    #000 34%,
+    rgba(0, 0, 0, 0.72) 56%,
+    rgba(0, 0, 0, 0.24) 76%,
+    transparent 94%
+  );
+}
+
+html.light .neon-blend-frame {
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+  background-color: #07112b;
 }

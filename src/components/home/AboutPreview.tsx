@@ -3,140 +3,170 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Rocket, Trophy } from "lucide-react";
 import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
-
-const highlights = [
-  "Clear, collaborative process",
-  "Modern technology stack",
-  "Responsive, accessible UI",
-  "Growth-ready foundations",
-];
-
-const stats = [
-  { value: "01", label: "Collaborative approach" },
-  { value: "02", label: "Design meets technology" },
-  { value: "03", label: "Quality-first mindset" },
-  { value: "∞", label: "Room to keep improving" },
-];
+import { useSiteContent } from "@/lib/siteContent";
 
 export default function AboutPreview() {
+  const site = useSiteContent();
+  const aboutImg =
+    !site.aboutImageUrl || site.aboutImageUrl === "/images/devsparks.jpg"
+      ? "/images/DevSparks Team Coding Together.png"
+      : site.aboutImageUrl;
+
   return (
-    <section id="about" className="py-20 md:py-28 border-t border-white/[0.08] relative">
+    <section
+      id="about"
+      className="py-14 md:py-20 border-t border-white/[0.08] [html.light_&]:border-slate-200 relative overflow-hidden bg-[#030817] [html.light_&]:bg-transparent"
+    >
+      {/* Ambient blue & orange glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [html.light_&]:hidden"
+      >
+        <div className="absolute -left-24 top-10 w-80 h-80 rounded-full bg-blue-600/20 blur-[120px]" />
+        <div className="absolute right-0 top-1/3 w-96 h-96 rounded-full bg-orange-500/15 blur-[130px]" />
+      </div>
+
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Abstract Emblem & Floating Mini-Stats */}
-          <div className="lg:col-span-5 order-2 lg:order-1">
-            <div className="relative min-h-[340px] sm:min-h-[400px] rounded-3xl border border-white/[0.1] [html.light_&]:border-slate-200/90 bg-gradient-to-br from-[#141b30] to-[#0b1020] [html.light_&]:from-[#ffffff] [html.light_&]:to-[#f1f5f9] flex items-center justify-center overflow-hidden shadow-2xl [html.light_&]:shadow-xl [html.light_&]:shadow-slate-200/60">
-              {/* Radial glow background */}
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,rgba(102,117,255,0.18),transparent_60%)] [html.light_&]:bg-[radial-gradient(ellipse_at_50%_45%,rgba(99,102,241,0.08),transparent_60%)] pointer-events-none" />
+        {/* Top Row: About DevSparks + Blended Team Image */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-16">
+          <div className="lg:col-span-6">
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold text-white [html.light_&]:text-slate-900 tracking-tight leading-[1.1] mb-4">
+              {site.aboutTitle?.split(" ")[0] || "About"}{" "}
+              <span className="text-[#f59e0b]">
+                {site.aboutTitle?.split(" ").slice(1).join(" ") || "DevSparks"}
+              </span>
+            </h1>
+            <p className="text-sm sm:text-base text-[#b7c1db] [html.light_&]:text-slate-600 leading-relaxed max-w-lg mb-4">
+              {site.aboutSubtitle}
+            </p>
+            <p className="text-xs sm:text-sm text-[#a3adc8] [html.light_&]:text-slate-600 leading-relaxed max-w-lg mb-5">
+              From modern web platforms and cross-platform mobile apps to AI
+              automation and custom business software, we combine clean UI with
+              scalable engineering.
+            </p>
 
-              {/* Concentric rings */}
-              <div className="absolute w-[280px] h-[280px] rounded-full border border-[#53f5dc]/20 [html.light_&]:border-teal-500/40 pointer-events-none" />
-              <div className="absolute w-[210px] h-[210px] rounded-full border border-[#9e8cff]/30 [html.light_&]:border-indigo-500/40 pointer-events-none" />
-
-              {/* Center Emblem: Large DevSparks Logo */}
-              <motion.div
-                animate={{ y: [-8, 8, -8] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                whileHover={{ scale: 1.06 }}
-                className="relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/70 shadow-[0_0_55px_rgba(245,158,11,0.35)] [html.light_&]:shadow-[0_12px_35px_rgba(245,158,11,0.28)]"
-              >
-                <Image
-                  src="/images/devsparks.jpg"
-                  alt="DevSparks Logo"
-                  fill
-                  className="object-cover"
-                />
-              </motion.div>
-
-              {/* Mini Stat 1 (Top Left) */}
-              <motion.div
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-5 left-5 z-20 px-3.5 py-2.5 rounded-2xl bg-[#11182b]/90 [html.light_&]:bg-white/95 border border-white/[0.12] [html.light_&]:border-slate-200/90 [html.light_&]:shadow-md backdrop-blur-md shadow-lg"
-              >
-                <span className="font-heading font-bold text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] block">
-                  Design + code
-                </span>
-                <span className="text-[11px] text-[#a3adc8] [html.light_&]:text-slate-500">One focused team</span>
-              </motion.div>
-
-              {/* Mini Stat 2 (Bottom Right) */}
-              <motion.div
-                animate={{ y: [0, 5, 0] }}
-                transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute bottom-5 right-5 z-20 px-3.5 py-2.5 rounded-2xl bg-[#11182b]/90 [html.light_&]:bg-white/95 border border-white/[0.12] [html.light_&]:border-slate-200/90 [html.light_&]:shadow-md backdrop-blur-md shadow-lg text-right"
-              >
-                <span className="font-heading font-bold text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] block">
-                  Built around you
-                </span>
-                <span className="text-[11px] text-[#a3adc8] [html.light_&]:text-slate-500">Not one-size-fits-all</span>
-              </motion.div>
-            </div>
-          </div>
-
-          {/* Right Column: Copy & Checklist */}
-          <div className="lg:col-span-7 order-1 lg:order-2">
-            <span className="text-[#53f5dc] text-[11px] font-extrabold uppercase tracking-[2.1px] block mb-3">
-              A little about us
-            </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#f5f7ff] tracking-tight leading-[1.12] mb-6">
-              Small details.
-              <br />
-              <span className="text-gradient">Big-picture thinking.</span>
-            </h2>
-
-            <div className="space-y-4 text-sm sm:text-base text-[#a3adc8] leading-relaxed mb-8">
-              <p>
-                DevSparks is a digital studio for people who want to build something
-                meaningful. We bring design, development and practical problem-solving
-                together to make technology feel simpler and work harder for your
-                business.
-              </p>
-              <p>
-                Whether you&apos;re launching a new idea or improving an existing
-                product, our focus is the same: clear communication, thoughtful
-                execution and a result that makes sense for your users.
-              </p>
-            </div>
-
-            {/* Checkmark Highlights */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-              {highlights.map((item) => (
-                <div key={item} className="flex items-center gap-2.5 text-xs sm:text-sm text-[#e6ebff]">
-                  <span className="text-[#53f5dc] font-bold">✦</span>
-                  <span>{item}</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-6 max-w-lg">
+              {[
+                "Full-Stack Web & Mobile Apps",
+                "AI & Workflow Automation",
+                "Clean UI & Fast Performance",
+                "Dedicated Post-Launch Support",
+              ].map((point) => (
+                <div
+                  key={point}
+                  className="flex items-center gap-2 text-xs sm:text-[13px] text-[#dce2f7] [html.light_&]:text-slate-700"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#f59e0b] shrink-0" />
+                  <span>{point}</span>
                 </div>
               ))}
             </div>
 
-            <Link
-              href="#contact"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/[0.04] text-[#f5f7ff] font-bold text-xs sm:text-sm border border-white/[0.12] transition-all duration-200 hover:bg-white/[0.08] hover:border-white/[0.2] hover:-translate-y-0.5"
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-slate-950 font-bold text-xs sm:text-sm shadow-[0_10px_24px_rgba(245,158,11,0.3)] transition-all duration-200 hover:-translate-y-0.5"
+              >
+                Let&apos;s Work Together
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0c1631]/80 [html.light_&]:bg-white text-white [html.light_&]:text-slate-800 font-semibold text-xs sm:text-sm border border-blue-400/30 [html.light_&]:border-slate-300 transition-all duration-200 hover:border-blue-400"
+              >
+                Explore Services
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 flex justify-center lg:justify-end">
+            <motion.div
+              animate={{ y: [-5, 5, -5] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              className="neon-blend-frame relative w-full max-w-xl aspect-[16/10]"
             >
-              Tell us your idea
-              <ArrowUpRight className="w-4 h-4 text-[#53f5dc]" />
-            </Link>
+              {aboutImg.startsWith("data:") ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={aboutImg}
+                  alt="DevSparks Development Team and Studio"
+                  className="w-full h-full object-cover mix-blend-lighten [html.light_&]:mix-blend-normal"
+                />
+              ) : (
+                <Image
+                  src={aboutImg}
+                  alt="DevSparks Development Team and Studio"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  className="object-cover mix-blend-lighten [html.light_&]:mix-blend-normal"
+                />
+              )}
+              {/* Edge vignette so zero rectangular border is visible */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_38%,#030817_92%)] [html.light_&]:hidden"
+              />
+            </motion.div>
           </div>
         </div>
 
-        {/* Bottom 4 Highlight Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 border border-white/[0.09] [html.light_&]:border-slate-200 [html.light_&]:bg-white [html.light_&]:shadow-md rounded-2xl mt-14 bg-white/[0.02] divide-y lg:divide-y-0 divide-x-0 sm:divide-x divide-white/[0.09] [html.light_&]:divide-slate-200 overflow-hidden">
-          {stats.map((stat, idx) => (
-            <div key={idx} className="p-5 sm:p-6 text-center">
-              <span className="font-heading font-bold text-2xl sm:text-3xl text-[#f5f7ff] [html.light_&]:text-[#0f172a] tracking-tight block mb-1">
-                {stat.value}
+        {/* Middle Row: Our Story */}
+        <div className="mb-16 rounded-2xl bg-[#07112b]/85 [html.light_&]:bg-white border border-blue-400/20 [html.light_&]:border-slate-200 backdrop-blur-xl p-7 sm:p-9">
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white [html.light_&]:text-slate-900 mb-4">
+            Our Story
+          </h2>
+          <p className="text-sm sm:text-base text-[#b7c1db] [html.light_&]:text-slate-600 leading-relaxed whitespace-pre-line mb-6 max-w-4xl">
+            {site.aboutStory}
+          </p>
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-slate-950 font-bold text-xs sm:text-sm shadow-[0_10px_24px_rgba(245,158,11,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(245,158,11,0.45)]"
+          >
+            Learn More
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        {/* Bottom Row: Our Mission & Vision */}
+        <div>
+          <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white [html.light_&]:text-slate-900 text-center mb-8">
+            Our Mission &amp; Vision
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-2xl bg-[#07112b]/85 [html.light_&]:bg-white border border-blue-400/20 [html.light_&]:border-slate-200 backdrop-blur-xl p-6 sm:p-7 flex items-start gap-4">
+              <span className="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-400/35 flex items-center justify-center text-sky-400 shrink-0 shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+                <Rocket className="w-6 h-6" />
               </span>
-              <span className="text-[11px] sm:text-xs text-[#a3adc8] [html.light_&]:text-slate-600">
-                {stat.label}
-              </span>
+              <div>
+                <h3 className="font-heading font-bold text-lg text-white [html.light_&]:text-slate-900 mb-1.5">
+                  Our Mission
+                </h3>
+                <p className="text-xs sm:text-sm text-[#a3adc8] [html.light_&]:text-slate-600 leading-relaxed">
+                  {site.missionText}
+                </p>
+              </div>
             </div>
-          ))}
+
+            <div className="rounded-2xl bg-[#07112b]/85 [html.light_&]:bg-white border border-blue-400/20 [html.light_&]:border-slate-200 backdrop-blur-xl p-6 sm:p-7 flex items-start gap-4">
+              <span className="w-12 h-12 rounded-xl bg-[#f59e0b]/15 border border-[#f59e0b]/35 flex items-center justify-center text-[#f59e0b] shrink-0 shadow-[0_0_20px_rgba(245,158,11,0.2)]">
+                <Trophy className="w-6 h-6" />
+              </span>
+              <div>
+                <h3 className="font-heading font-bold text-lg text-white [html.light_&]:text-slate-900 mb-1.5">
+                  Our Vision
+                </h3>
+                <p className="text-xs sm:text-sm text-[#a3adc8] [html.light_&]:text-slate-600 leading-relaxed">
+                  {site.visionText}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </Container>
     </section>
   );
 }
-

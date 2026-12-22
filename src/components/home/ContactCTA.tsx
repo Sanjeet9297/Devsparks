@@ -1,10 +1,50 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight, CheckCircle2, AlertCircle } from "lucide-react";
+import Image from "next/image";
+import {
+  ArrowRight,
+  Mail,
+  MapPin,
+  Phone,
+  CheckCircle2,
+  AlertCircle,
+  Globe,
+} from "lucide-react";
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+    </svg>
+  );
+}
+
+function LinkedinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+function GithubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+      <path d="M9 18c-4.51 2-5-2-7-2" />
+    </svg>
+  );
+}
 import Container from "@/components/ui/Container";
+import { useSiteContent } from "@/lib/siteContent";
 
 export default function ContactCTA() {
+  const site = useSiteContent();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -98,67 +138,161 @@ export default function ContactCTA() {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-28 border-t border-white/[0.08] [html.light_&]:border-slate-200/80 relative">
+    <section
+      id="contact"
+      className="py-14 md:py-20 border-t border-white/[0.08] [html.light_&]:border-slate-200/80 relative overflow-hidden bg-[#030817] [html.light_&]:bg-transparent"
+    >
+      {/* Ambient blue & orange glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [html.light_&]:hidden"
+      >
+        <div className="absolute -left-24 top-10 w-80 h-80 rounded-full bg-blue-600/20 blur-[120px]" />
+        <div className="absolute right-0 bottom-0 w-96 h-96 rounded-full bg-orange-500/15 blur-[130px]" />
+      </div>
+
       <Container>
-        <div className="rounded-[28px] border border-[#7886ff]/30 [html.light_&]:border-indigo-400/40 bg-[#0d1222] [html.light_&]:bg-white [html.light_&]:shadow-xl [html.light_&]:shadow-slate-200/60 bg-[radial-gradient(ellipse_at_5%_0%,rgba(120,134,255,0.14),transparent_55%)] [html.light_&]:bg-none shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          {/* Left Column: Studio info */}
-          <div className="lg:col-span-5 p-8 sm:p-10 md:p-12 flex flex-col justify-between">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Left Column: Get In Touch + Contact Info + Glowing City Skyline */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
             <div>
-              <span className="text-[#53f5dc] [html.light_&]:text-teal-700 text-[11px] font-extrabold uppercase tracking-[2.1px] block mb-3">
-                Let&apos;s talk
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-bold text-[#f5f7ff] [html.light_&]:text-[#0f172a] tracking-tight leading-[1.12] mb-4">
-                Have an idea?
-                <br />
-                <span className="text-gradient">Let&apos;s make it real.</span>
-              </h2>
-              <p className="text-xs sm:text-[13px] text-[#a3adc8] [html.light_&]:text-slate-600 leading-relaxed mb-8">
-                Tell us a little about what you&apos;re planning. We can start with a
-                simple conversation and figure out the right next step together.
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#f5f7ff] [html.light_&]:text-[#0f172a] tracking-tight leading-[1.12] mb-3">
+                Get In <span className="text-[#f59e0b]">Touch</span>
+              </h1>
+              <p className="text-sm sm:text-base text-[#a3adc8] [html.light_&]:text-slate-600 leading-relaxed mb-7">
+                Have a project in mind? Let&apos;s discuss how we can help you
+                achieve your goals.
               </p>
+
+              <div className="space-y-4">
+                <div className="flex items-center gap-3.5">
+                  <span className="w-10 h-10 rounded-xl bg-[#f59e0b]/15 border border-[#f59e0b]/35 flex items-center justify-center text-[#f59e0b] shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <small className="block text-[11px] text-[#a3adc8] [html.light_&]:text-slate-500 font-semibold">
+                      Email Us
+                    </small>
+                    <a
+                      href={`mailto:${site.contactEmail}`}
+                      className="font-heading font-semibold text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] hover:text-[#f59e0b] transition-colors"
+                    >
+                      {site.contactEmail}
+                    </a>
+                  </div>
+                </div>
+
+                {site.contactPhone && (
+                  <div className="flex items-center gap-3.5">
+                    <span className="w-10 h-10 rounded-xl bg-[#f59e0b]/15 border border-[#f59e0b]/35 flex items-center justify-center text-[#f59e0b] shrink-0">
+                      <Phone className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <small className="block text-[11px] text-[#a3adc8] [html.light_&]:text-slate-500 font-semibold">
+                        Call Us
+                      </small>
+                      <a
+                        href={`tel:${site.contactPhone}`}
+                        className="font-heading font-semibold text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] hover:text-[#f59e0b]"
+                      >
+                        {site.contactPhone}
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                {site.contactLocation && (
+                  <div className="flex items-center gap-3.5">
+                    <span className="w-10 h-10 rounded-xl bg-[#f59e0b]/15 border border-[#f59e0b]/35 flex items-center justify-center text-[#f59e0b] shrink-0">
+                      <MapPin className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <small className="block text-[11px] text-[#a3adc8] [html.light_&]:text-slate-500 font-semibold">
+                        Our Location
+                      </small>
+                      <p className="font-heading font-semibold text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a]">
+                        {site.contactLocation}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Follow Us */}
+              <div className="mt-6">
+                <p className="text-xs font-semibold text-[#a3adc8] [html.light_&]:text-slate-600 mb-2.5">
+                  Follow Us
+                </p>
+                <div className="flex items-center gap-2.5">
+                  {site.linkedinUrl && (
+                    <a
+                      href={site.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn"
+                      className="w-9 h-9 rounded-full bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 hover:bg-blue-500/25 transition-colors"
+                    >
+                      <LinkedinIcon />
+                    </a>
+                  )}
+                  {site.githubUrl && (
+                    <a
+                      href={site.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub"
+                      className="w-9 h-9 rounded-full bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 hover:bg-blue-500/25 transition-colors"
+                    >
+                      <GithubIcon />
+                    </a>
+                  )}
+                  {site.instagram && (
+                    <a
+                      href={site.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                      className="w-9 h-9 rounded-full bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 hover:bg-blue-500/25 transition-colors"
+                    >
+                      <InstagramIcon />
+                    </a>
+                  )}
+                  <a
+                    href="https://devsparks.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="DevSparks Website"
+                    className="w-9 h-9 rounded-full bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 hover:bg-blue-500/25 transition-colors"
+                  >
+                    <Globe className="w-4 h-4" />
+                  </a>
+                </div>
+              </div>
             </div>
 
-            <div className="space-y-5 pt-6 border-t border-white/[0.08] [html.light_&]:border-slate-200">
-              <div>
-                <small className="block text-[10px] text-[#a3adc8] [html.light_&]:text-slate-500 uppercase tracking-[1.4px] font-semibold mb-1">
-                  Email (Placeholder — verify before publishing)
-                </small>
-                <a
-                  href="mailto:hello@devsparks.in"
-                  className="font-heading font-semibold text-sm sm:text-base text-[#f5f7ff] [html.light_&]:text-[#0f172a] hover:text-[#53f5dc] [html.light_&]:hover:text-teal-700 transition-colors"
-                >
-                  hello@devsparks.in
-                </a>
-              </div>
-
-              <div>
-                <small className="block text-[10px] text-[#a3adc8] [html.light_&]:text-slate-500 uppercase tracking-[1.4px] font-semibold mb-1">
-                  Instagram
-                </small>
-                <a
-                  href="https://www.instagram.com/devsparks.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-heading font-semibold text-sm sm:text-base text-[#53f5dc] [html.light_&]:text-teal-600 hover:text-[#9ef9e9] [html.light_&]:hover:text-teal-700 transition-colors inline-flex items-center gap-1"
-                >
-                  @devsparks.in
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-
-              <div>
-                <small className="block text-[10px] text-[#a3adc8] [html.light_&]:text-slate-500 uppercase tracking-[1.4px] font-semibold mb-1">
-                  Good for
-                </small>
-                <p className="text-xs sm:text-[13px] text-[#e6ebff] [html.light_&]:text-slate-800 font-medium">
-                  New projects · Improvements · Collaborations
-                </p>
-              </div>
+            {/* Blended Glowing City Skyline */}
+            <div className="neon-blend-frame relative w-full flex-1 min-h-[220px] overflow-hidden">
+              <Image
+                src="/images/getintouch.jpeg"
+                alt="DevSparks New Delhi India — Get In Touch"
+                fill
+                sizes="(max-width: 768px) 100vw, 480px"
+                className="object-cover object-center mix-blend-lighten [html.light_&]:mix-blend-normal"
+              />
+              {/* Edge vignette so zero rectangular border is visible */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_38%,#030817_92%)] [html.light_&]:hidden"
+              />
             </div>
           </div>
 
-          {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7 p-8 sm:p-10 md:p-12 bg-white/[0.02] [html.light_&]:bg-slate-50/60 border-t lg:border-t-0 lg:border-l border-white/[0.08] [html.light_&]:border-slate-200">
+          {/* Right Column: Send Us a Message Glass Card */}
+          <div className="lg:col-span-7 rounded-2xl border border-blue-400/25 [html.light_&]:border-slate-200 bg-[#07112b]/85 [html.light_&]:bg-white backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.35)] [html.light_&]:shadow-xl">
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#f5f7ff] [html.light_&]:text-[#0f172a] mb-6">
+              Send Us a Message
+            </h2>
+
             {status === "success" ? (
               <div className="h-full flex flex-col items-center justify-center text-center py-12 px-4">
                 <div className="w-14 h-14 rounded-full bg-[#53f5dc]/15 border border-[#53f5dc]/40 flex items-center justify-center text-[#53f5dc] mb-4">
@@ -168,7 +302,12 @@ export default function ContactCTA() {
                   Inquiry Received!
                 </h3>
                 <p className="text-xs sm:text-sm text-[#a3adc8] [html.light_&]:text-slate-600 max-w-md leading-relaxed mb-6">
-                  Thank you, <span className="text-[#f5f7ff] [html.light_&]:text-[#0f172a] font-semibold">{formData.name}</span>! Your project details have been saved and our team will get back to you shortly.
+                  Thank you,{" "}
+                  <span className="text-[#f5f7ff] [html.light_&]:text-[#0f172a] font-semibold">
+                    {formData.name}
+                  </span>
+                  ! Your project details have been saved and our team will get
+                  back to you shortly.
                 </p>
                 <button
                   type="button"
@@ -187,7 +326,11 @@ export default function ContactCTA() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-5">
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="space-y-4 sm:space-y-5"
+              >
                 {status === "error" && (
                   <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
@@ -195,50 +338,48 @@ export default function ContactCTA() {
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label
-                      htmlFor="name"
-                      className="block text-[11px] font-bold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
-                    >
-                      Your name *
-                    </label>
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      placeholder="e.g. Alex Sharma"
-                      className="w-full rounded-xl border border-white/[0.12] [html.light_&]:border-slate-300 bg-[#080d1b] [html.light_&]:bg-white px-3.5 py-3 text-xs sm:text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/40 [html.light_&]:placeholder:text-slate-400 focus:border-[#53f5dc]/70 [html.light_&]:focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-[#53f5dc]/15 [html.light_&]:focus:ring-teal-500/20 transition-all"
-                    />
-                  </div>
+                <div>
+                  <label
+                    htmlFor="name"
+                    className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
+                  >
+                    Your Name *
+                  </label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="Your Name"
+                    className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/45 [html.light_&]:placeholder:text-slate-400 focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
+                  />
+                </div>
 
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block text-[11px] font-bold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
-                    >
-                      Email address *
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="you@example.com"
-                      className="w-full rounded-xl border border-white/[0.12] [html.light_&]:border-slate-300 bg-[#080d1b] [html.light_&]:bg-white px-3.5 py-3 text-xs sm:text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/40 [html.light_&]:placeholder:text-slate-400 focus:border-[#53f5dc]/70 [html.light_&]:focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-[#53f5dc]/15 [html.light_&]:focus:ring-teal-500/20 transition-all"
-                    />
-                  </div>
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
+                  >
+                    Your Email *
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="Your Email"
+                    className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/45 [html.light_&]:placeholder:text-slate-400 focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
+                  />
                 </div>
 
                 <div>
                   <label
                     htmlFor="service"
-                    className="block text-[11px] font-bold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
+                    className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
                   >
                     What can we help with?
                   </label>
@@ -247,12 +388,18 @@ export default function ContactCTA() {
                     name="service"
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full rounded-xl border border-white/[0.12] [html.light_&]:border-slate-300 bg-[#080d1b] [html.light_&]:bg-white px-3.5 py-3 text-xs sm:text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] focus:border-[#53f5dc]/70 [html.light_&]:focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-[#53f5dc]/15 [html.light_&]:focus:ring-teal-500/20 transition-all"
+                    className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
                   >
-                    <option value="Website design & development">Website design & development</option>
-                    <option value="Mobile app development">Mobile app development</option>
-                    <option value="AI & automation">AI & automation</option>
-                    <option value="Custom software / API">Custom software / API</option>
+                    <option value="Website design & development">
+                      Website design &amp; development
+                    </option>
+                    <option value="Mobile app development">
+                      Mobile app development
+                    </option>
+                    <option value="AI & automation">AI &amp; automation</option>
+                    <option value="Custom software / API">
+                      Custom software / API
+                    </option>
                     <option value="E-commerce">E-commerce</option>
                     <option value="SaaS / MVP">SaaS / MVP</option>
                     <option value="Something else">Something else</option>
@@ -262,9 +409,9 @@ export default function ContactCTA() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-[11px] font-bold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
+                    className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
                   >
-                    Tell us about your idea *
+                    Your Message *
                   </label>
                   <textarea
                     id="message"
@@ -273,8 +420,8 @@ export default function ContactCTA() {
                     rows={4}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="A little about the project, goals and timeline..."
-                    className="w-full rounded-xl border border-white/[0.12] [html.light_&]:border-slate-300 bg-[#080d1b] [html.light_&]:bg-white px-3.5 py-3 text-xs sm:text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/40 [html.light_&]:placeholder:text-slate-400 focus:border-[#53f5dc]/70 [html.light_&]:focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-[#53f5dc]/15 [html.light_&]:focus:ring-teal-500/20 transition-all resize-y min-h-[110px]"
+                    placeholder="Your Message"
+                    className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/45 [html.light_&]:placeholder:text-slate-400 focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all resize-y min-h-[115px]"
                   />
                 </div>
 
@@ -282,13 +429,13 @@ export default function ContactCTA() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#53f5dc] text-[#071018] font-bold text-xs sm:text-sm border border-[#53f5dc] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_25px_rgba(83,245,220,0.25)] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-slate-950 font-bold text-sm shadow-[0_10px_28px_rgba(245,158,11,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(245,158,11,0.45)] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
                   >
-                    {status === "loading" ? "Sending..." : "Send inquiry"}
-                    <ArrowUpRight className="w-4 h-4" />
+                    {status === "loading" ? "Sending..." : "Send Message"}
+                    <ArrowRight className="w-4 h-4" />
                   </button>
 
-                  <p className="mt-3 text-[10px] text-[#a3adc8]/80 [html.light_&]:text-slate-500 leading-normal">
+                  <p className="mt-3 text-[11px] text-[#a3adc8]/80 [html.light_&]:text-slate-500 text-center">
                     We typically respond within 1 business day.
                   </p>
                 </div>

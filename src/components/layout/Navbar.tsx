@@ -4,17 +4,18 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import Container from "@/components/ui/Container";
 import MobileMenu from "@/components/layout/MobileMenu";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navLinks = [
   { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/portfolio" },
   { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/faq" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -25,10 +26,7 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-
+    const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -43,17 +41,17 @@ export default function Navbar() {
         }`}
       >
         <Container>
-          <div className="h-[74px] sm:h-[78px] flex items-center justify-between gap-6">
+          <div className="h-[74px] sm:h-[78px] flex items-center justify-between gap-4">
             {/* Brand Logo */}
             <Link
               href="/"
               className="group inline-flex items-center gap-2.5 font-bold text-xl sm:text-2xl tracking-tight text-white [html.light_&]:text-slate-900"
               aria-label="DevSparks home"
             >
-              <span className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/60 shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-transform duration-300 group-hover:scale-105">
+              <span className="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/70 shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-transform duration-300 group-hover:scale-105">
                 <Image
                   src="/images/devsparks.jpg"
-                  alt="DevSparks Logo"
+                  alt="DevSparks Logo — Web & App Development Company"
                   fill
                   className="object-cover"
                 />
@@ -65,7 +63,7 @@ export default function Navbar() {
 
             {/* Desktop Navigation */}
             <nav
-              className="hidden md:flex items-center gap-7 text-[13px] font-medium text-slate-300 [html.light_&]:text-slate-600"
+              className="hidden lg:flex items-center gap-6 text-[13px] font-medium text-slate-300 [html.light_&]:text-slate-600"
               aria-label="Main navigation"
             >
               {navLinks.map((link) => {
@@ -90,14 +88,13 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Desktop CTA, Theme Toggle & Mobile Toggle */}
+            {/* Right CTA + Theme Toggle + Mobile Menu */}
             <div className="flex items-center gap-2.5 sm:gap-3">
               <Link
                 href="/contact"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#f59e0b]/70 bg-[#0d1733] [html.light_&]:bg-amber-50 px-5 py-2 text-xs sm:text-[13px] font-semibold text-white [html.light_&]:text-slate-900 shadow-[0_0_20px_rgba(245,158,11,0.18)] transition-all duration-200 hover:bg-[#f59e0b]/15 hover:-translate-y-0.5"
+                className="hidden sm:inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#f59e0b] to-[#f97316] px-5 py-2 text-xs sm:text-[13px] font-bold text-slate-950 shadow-[0_8px_22px_rgba(245,158,11,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(245,158,11,0.45)]"
               >
-                Let&apos;s talk
-                <ArrowRight className="w-3.5 h-3.5 text-[#f59e0b]" />
+                Get a Quote
               </Link>
 
               <ThemeToggle />
@@ -105,7 +102,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden inline-flex items-center justify-center p-2 rounded-lg border border-white/[0.12] [html.light_&]:border-slate-300 text-white [html.light_&]:text-slate-900 hover:bg-white/[0.05] [html.light_&]:hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#f59e0b]"
+                className="lg:hidden inline-flex items-center justify-center p-2 rounded-lg border border-white/[0.12] [html.light_&]:border-slate-300 text-white [html.light_&]:text-slate-900 hover:bg-white/[0.05] [html.light_&]:hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-[#f59e0b]"
                 aria-expanded={isMenuOpen}
                 aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
               >

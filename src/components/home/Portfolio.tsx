@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Container from "@/components/ui/Container";
-import SectionHeading from "@/components/ui/SectionHeading";
 import { API_BASE_URL, ProjectItem as AdminProjectItem } from "@/lib/adminApi";
 
 interface DisplayProject {
@@ -79,6 +79,7 @@ const artStyles: Record<
 const PROJECTS_CACHE_KEY = "devsparks_public_projects_v1";
 
 export default function Portfolio() {
+  const [selectedCategory, setSelectedCategory] = useState("All");
   const [liveProjects, setLiveProjects] = useState<DisplayProject[]>(() => {
     if (typeof window === "undefined") return [];
     try {
@@ -132,32 +133,73 @@ export default function Portfolio() {
     };
   }, []);
 
-  const displayedProjects: DisplayProject[] = liveProjects;
+  const categories = [
+    "All",
+    ...Array.from(new Set(liveProjects.map((p) => p.artLabel).filter(Boolean))),
+  ];
+
+  const displayedProjects: DisplayProject[] =
+    selectedCategory === "All"
+      ? liveProjects
+      : liveProjects.filter((p) => p.artLabel === selectedCategory);
 
   return (
     <section
       id="work"
-      className="py-20 md:py-28 border-t border-white/[0.08] [html.light_&]:border-slate-200/80 relative"
+      className="py-14 md:py-20 border-t border-white/[0.08] [html.light_&]:border-slate-200/80 relative overflow-hidden bg-[#030817] [html.light_&]:bg-transparent"
     >
+      {/* Ambient blue & orange glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden [html.light_&]:hidden"
+      >
+        <div className="absolute -left-24 top-12 w-80 h-80 rounded-full bg-blue-600/20 blur-[120px]" />
+        <div className="absolute right-0 bottom-10 w-96 h-96 rounded-full bg-orange-500/15 blur-[130px]" />
+      </div>
+
       <Container>
-        <SectionHeading
-          kicker="Selected capabilities"
-          title={
-            <>
-              Good work starts with
-              <br />
-              <span className="text-gradient">a clear purpose.</span>
-            </>
-          }
-          subtitle="Here are the kinds of digital experiences we can help bring to life, along with live projects published from the DevSparks studio."
-        />
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-white [html.light_&]:text-slate-900 tracking-tight mb-2">
+              Our Featured <span className="text-[#f59e0b]">Projects</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#a3adc8] [html.light_&]:text-slate-600 max-w-xl">
+              Explore some of our latest live client projects and custom software builds.
+            </p>
+          </div>
+          <Link
+            href="/portfolio"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#f59e0b] hover:underline shrink-0"
+          >
+            View All Projects &rarr;
+          </Link>
+        </div>
+
+        {categories.length > 1 && (
+          <div className="flex flex-wrap gap-2 mb-8">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold border transition-all cursor-pointer ${
+                  selectedCategory === cat
+                    ? "bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-slate-950 border-transparent shadow-[0_6px_18px_rgba(245,158,11,0.3)]"
+                    : "bg-[#07112b]/85 [html.light_&]:bg-white text-slate-300 [html.light_&]:text-slate-700 border-blue-400/20 [html.light_&]:border-slate-200 hover:border-blue-400/45"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        )}
 
         {loading && displayedProjects.length === 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[0, 1].map((skeleton) => (
               <div
                 key={skeleton}
-                className="p-6 sm:p-7 rounded-2xl bg-[#101629] [html.light_&]:bg-white border border-white/[0.09] [html.light_&]:border-slate-200 animate-pulse space-y-4"
+                className="p-6 sm:p-7 rounded-2xl bg-[#07112b]/85 [html.light_&]:bg-white border border-blue-400/20 [html.light_&]:border-slate-200 animate-pulse space-y-4"
               >
                 <div className="h-40 sm:h-44 rounded-xl bg-white/[0.06] [html.light_&]:bg-slate-200" />
                 <div className="h-5 w-1/2 rounded bg-white/[0.08] [html.light_&]:bg-slate-200" />
@@ -167,7 +209,7 @@ export default function Portfolio() {
             ))}
           </div>
         ) : displayedProjects.length === 0 ? (
-          <div className="rounded-2xl border border-white/[0.08] [html.light_&]:border-slate-200 bg-[#101629]/60 [html.light_&]:bg-white p-12 text-center text-sm text-[#a3adc8] [html.light_&]:text-slate-500">
+          <div className="rounded-2xl border border-blue-400/20 [html.light_&]:border-slate-200 bg-[#07112b]/85 [html.light_&]:bg-white p-12 text-center text-sm text-[#a3adc8] [html.light_&]:text-slate-500">
             No live projects published yet.
           </div>
         ) : (
@@ -179,7 +221,7 @@ export default function Portfolio() {
             return (
               <div
                 key={project.id}
-                className="group p-6 sm:p-7 rounded-2xl bg-[#101629] [html.light_&]:bg-white [html.light_&]:shadow-lg [html.light_&]:shadow-slate-200/50 border border-white/[0.09] [html.light_&]:border-slate-200/90 transition-all duration-300 hover:border-[#53f5dc]/35 [html.light_&]:hover:border-teal-500/40 hover:-translate-y-1 flex flex-col justify-between"
+                className="group p-6 sm:p-7 rounded-2xl bg-[#07112b]/85 [html.light_&]:bg-white [html.light_&]:shadow-lg [html.light_&]:shadow-slate-200/50 border border-blue-400/20 [html.light_&]:border-slate-200/90 backdrop-blur-xl transition-all duration-300 hover:border-blue-400/45 [html.light_&]:hover:border-blue-500/40 hover:-translate-y-1 shadow-[0_12px_35px_rgba(0,0,0,0.28)] flex flex-col justify-between"
               >
                 <div>
                   {/* Project Visual / Thumbnail */}

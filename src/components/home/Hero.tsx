@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -5,275 +6,195 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
+  ChevronRight,
+  HeartHandshake,
+  Briefcase,
+  Award,
   Headphones,
-  Rocket,
-  ShieldCheck,
   Zap,
 } from "lucide-react";
 import { motion } from "framer-motion";
+
 import Container from "@/components/ui/Container";
+import { useSiteContent } from "@/lib/siteContent";
 
-function ReactIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5">
-      <circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none" />
-      <ellipse cx="12" cy="12" rx="10" ry="4" />
-      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)" />
-      <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)" />
-    </svg>
-  );
-}
-
-function NodeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7">
-      <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" />
-      <text x="12" y="14.5" textAnchor="middle" fontSize="7.5" fontWeight="bold" fill="currentColor" stroke="none">JS</text>
-    </svg>
-  );
-}
-
-function LaravelIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 text-rose-500 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
-      <path d="M4 5l4-2 4 2v8l-4 2-4-2V5z" />
-      <path d="M12 13l4-2 4 2v4l-4 2-4-2v-4z" />
-      <path d="M8 7l4 2v6l-4 2" />
-    </svg>
-  );
-}
-
-function PhpIcon() {
-  return (
-    <span className="px-1.5 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/50 text-[10px] font-black italic text-indigo-300 leading-none shrink-0">
-      php
-    </span>
-  );
-}
-
-function MongoIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="w-5 h-5 text-emerald-500 shrink-0" fill="currentColor">
-      <path d="M12 2C9.2 6.2 7.5 9.8 7.5 13.2c0 3.2 1.9 5.6 4.1 6.7l.4 2.1h.4l.3-2.1c2.2-1.1 4-3.5 4-6.7C16.7 9.8 14.8 6.2 12 2z" />
-    </svg>
-  );
-}
-
-const TECH_BADGES_LEFT = [
-  { label: "React.js", icon: ReactIcon, offset: "translate-x-2" },
-  { label: "Node.js", icon: NodeIcon, offset: "-translate-x-4" },
-  { label: "React Native", icon: ReactIcon, offset: "translate-x-0" },
-];
-
-const TECH_BADGES_RIGHT = [
-  { label: "Laravel", icon: LaravelIcon, offset: "translate-x-0" },
-  { label: "PHP", icon: PhpIcon, offset: "translate-x-4" },
-  { label: "MongoDB", icon: MongoIcon, offset: "-translate-x-1" },
-];
-
-const TRUST_ITEMS = [
-  { icon: Rocket, label: "Modern Technology" },
-  { icon: ShieldCheck, label: "Secure & Reliable" },
-  { icon: Zap, label: "High Performance" },
-  { icon: Headphones, label: "24/7 Support" },
+const STAT_ICONS = [
+  HeartHandshake,
+  Briefcase,
+  Award,
+  Headphones,
 ];
 
 export default function Hero() {
+  const site = useSiteContent();
+
+  const heroImage =
+    !site.heroImageUrl ||
+    site.heroImageUrl === "/images/laptop.png"
+      ? "/images/Innovate Build Grow_ Neon Coding Laptop.png"
+      : site.heroImageUrl;
+
+  const stats = site.stats || [];
+
   return (
     <section
       id="home"
-      className="relative pt-10 pb-14 md:pt-16 md:pb-16 overflow-hidden"
       aria-label="Hero Introduction"
+      className="relative isolate overflow-hidden pt-10 pb-14 md:pt-14 md:pb-16 bg-[#030817] [html.light_&]:bg-transparent"
     >
-      {/* Left subtle dot matrix */}
-      <div
-        className="hidden xl:grid grid-cols-3 gap-3 absolute left-6 top-28 opacity-35 pointer-events-none"
-        aria-hidden="true"
-      >
-        {Array.from({ length: 18 }).map((_, i) => (
-          <span key={i} className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-        ))}
+      {/* Background lighting */}
+      <div className="absolute inset-0 -z-10 overflow-hidden pointer-events-none [html.light_&]:hidden">
+        <div className="absolute -left-40 top-10 w-[450px] h-[450px] rounded-full bg-blue-600/20 blur-[120px]" />
+
+        <div className="absolute right-0 top-20 w-[450px] h-[450px] rounded-full bg-orange-500/10 blur-[130px]" />
+
+        <div className="absolute inset-0 opacity-[0.12] bg-[radial-gradient(#60a5fa_1px,transparent_1px)] [background-size:28px_28px]" />
       </div>
 
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center min-h-[500px]">
-          {/* Left Column */}
-          <div className="lg:col-span-6 flex flex-col items-start z-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#f59e0b]/40 bg-[#0d1836]/90 text-slate-200 text-xs font-semibold mb-6 shadow-sm">
-              <Zap className="w-3.5 h-3.5 text-[#f59e0b] fill-[#f59e0b]" />
-              <span>Innovate &bull; Develop &bull; Grow</span>
-            </div>
+        {/* Main Hero */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center min-h-[470px]">
 
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[58px] font-bold text-[#f5f7ff] [html.light_&]:text-slate-900 tracking-tight leading-[1.06] mb-5">
-              Turn Your Ideas
+          {/* LEFT CONTENT */}
+          <motion.div
+            initial={{ opacity: 0, x: -25 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-6 relative z-10 flex flex-col items-start"
+          >
+            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight leading-[1.08] text-[#f5f7ff] [html.light_&]:text-slate-900 mb-5">
+              {site.heroTitle || "Build Your Dream Project"}
               <br />
-              Into{" "}
-              <span className="text-[#f59e0b]">Reality</span>
+
+              <span className="text-[#f59e0b]">
+                {site.heroHighlight || "with DevSparks"}
+              </span>
             </h1>
 
             <p className="max-w-[490px] text-base sm:text-lg text-[#b7c1db] [html.light_&]:text-slate-600 leading-relaxed mb-8">
-              At DevSparks, we build modern web &amp; mobile solutions with
-              cutting-edge technology.
+              {site.heroSubtitle ||
+                "We craft innovative web and mobile solutions that help your business grow in the digital world."}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 mb-8">
+            {/* CTA BUTTONS */}
+            <div className="flex flex-wrap items-center gap-3.5">
+
+              <Link
+                href="/contact"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-[#07111f] font-bold text-sm shadow-[0_10px_28px_rgba(245,158,11,0.32)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_35px_rgba(245,158,11,0.5)]"
+              >
+                {site.heroPrimaryCta || "Let's Work Together"}
+
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+
               <Link
                 href="/portfolio"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-slate-950 font-bold text-sm shadow-[0_10px_28px_rgba(245,158,11,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(245,158,11,0.45)]"
+                className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0c1631]/80 [html.light_&]:bg-white text-white [html.light_&]:text-slate-800 font-semibold text-sm border border-blue-400/30 [html.light_&]:border-slate-300 transition-all duration-300 hover:bg-blue-500/10 hover:border-blue-400 hover:-translate-y-1"
               >
-                Explore Projects
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/services"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#0c1631]/80 [html.light_&]:bg-white text-white [html.light_&]:text-slate-800 font-semibold text-sm border border-white/25 [html.light_&]:border-slate-300 transition-all duration-200 hover:bg-white/10 hover:-translate-y-0.5"
-              >
-                Our Services
-              </Link>
-            </div>
-          </div>
+                {site.heroSecondaryCta || "Explore Our Work"}
 
-          {/* Right Column: Laptop + Screen Logo + Floating Tech Badges */}
+                <ChevronRight className="w-4 h-4 text-[#f59e0b] transition-transform group-hover:translate-x-1" />
+              </Link>
+
+            </div>
+          </motion.div>
+
+          {/* RIGHT LAPTOP IMAGE */}
           <div className="lg:col-span-6 relative flex items-center justify-center py-4">
-            {/* Cyan & Orange Glow */}
-            <div className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-blue-500/25 blur-[90px] -z-10 pointer-events-none" />
-            <div className="absolute right-4 bottom-4 w-56 h-56 rounded-full bg-orange-500/25 blur-[80px] -z-10 pointer-events-none" />
 
-            <div className="relative w-full max-w-[540px] flex items-center justify-center">
-              {/* Left Floating Tech Pills */}
-              <div className="hidden sm:flex flex-col gap-3.5 absolute -left-2 lg:-left-4 top-6 z-20">
-                {TECH_BADGES_LEFT.map((tech, idx) => {
-                  const Icon = tech.icon;
-                  return (
-                    <motion.div
-                      key={tech.label}
-                      animate={{ y: [0, -7, 0] }}
-                      transition={{
-                        duration: 3 + idx * 0.45,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                      className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0b1533]/90 backdrop-blur-md border border-white/15 shadow-xl ${tech.offset}`}
-                    >
-                      <Icon />
-                      <span className="text-xs font-semibold text-slate-100 whitespace-nowrap">
-                        {tech.label}
-                      </span>
-                    </motion.div>
-                  );
-                })}
-              </div>
+            {/* Blue glow */}
+            <div className="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-blue-500/25 blur-[90px] [html.light_&]:bg-blue-400/15" />
 
-              {/* Laptop Image + Screen Logo Overlay */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: [0, -6, 0] }}
-                transition={{
-                  opacity: { duration: 0.6 },
-                  y: { duration: 4.5, repeat: Infinity, ease: "easeInOut" },
-                }}
-                className="relative w-[300px] sm:w-[410px] md:w-[450px] aspect-[16/11]"
-              >
-                <Image
-                  src="/images/laptop.png"
-                  alt="DevSparks futuristic development laptop"
-                  fill
-                  priority
-                  className="object-contain drop-shadow-[0_20px_50px_rgba(37,99,235,0.45)]"
-                />
+            {/* Orange glow */}
+            <div className="absolute right-4 bottom-4 w-56 h-56 rounded-full bg-orange-500/25 blur-[80px] [html.light_&]:bg-orange-400/15" />
 
-                {/* DevSparks Logo centered on the laptop screen */}
-                <div
-                  className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none select-none"
-                  style={{ paddingBottom: "22%", paddingLeft: "10%" }}
-                >
-                  <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden ring-2 ring-[#f59e0b]/70 shadow-[0_0_25px_rgba(59,130,246,0.65)] mb-1.5">
-                    <Image
-                      src="/images/devsparks.jpg"
-                      alt="DevSparks Emblem"
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <span className="font-heading font-bold text-sm sm:text-lg tracking-tight text-white drop-shadow-md leading-none">
-                    Dev<span className="text-[#f59e0b]">Sparks</span>
-                  </span>
-                  <span className="text-[8px] sm:text-[10px] text-slate-200/90 tracking-wider mt-0.5 drop-shadow">
-                    Code. Build. Create.
-                  </span>
-                </div>
-              </motion.div>
-
-              {/* Right Floating Tech Pills */}
-              <div className="hidden sm:flex flex-col gap-3.5 absolute -right-2 lg:-right-3 top-8 z-20">
-                {TECH_BADGES_RIGHT.map((tech, idx) => {
-                  const Icon = tech.icon;
-                  return (
-                    <motion.div
-                      key={tech.label}
-                      animate={{ y: [0, 7, 0] }}
-                      transition={{
-                        duration: 3.2 + idx * 0.45,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                      className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-[#0b1533]/90 backdrop-blur-md border border-white/15 shadow-xl ${tech.offset}`}
-                    >
-                      <Icon />
-                      <span className="text-xs font-semibold text-slate-100 whitespace-nowrap">
-                        {tech.label}
-                      </span>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Mobile Tech Badges (visible on < sm screens) */}
-        <div className="sm:hidden grid grid-cols-3 gap-2.5 mt-4">
-          {[...TECH_BADGES_LEFT, ...TECH_BADGES_RIGHT].map((tech, idx) => {
-            const Icon = tech.icon;
-            return (
-              <motion.div
-                key={`mob-${tech.label}`}
-                animate={{ y: [0, idx % 2 === 0 ? -4 : 4, 0] }}
-                transition={{
-                  duration: 3 + idx * 0.25,
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: [0, -7, 0] }}
+              transition={{
+                opacity: { duration: 0.7 },
+                y: {
+                  duration: 4.5,
                   repeat: Infinity,
                   ease: "easeInOut",
-                }}
-                className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-[#0b1533]/90 [html.light_&]:bg-white border border-white/15 [html.light_&]:border-slate-200 shadow-md"
-              >
-                <Icon />
-                <span className="text-[11px] font-semibold text-slate-100 [html.light_&]:text-slate-800 truncate">
-                  {tech.label}
-                </span>
-              </motion.div>
-            );
-          })}
+                },
+              }}
+              className="neon-blend-frame relative w-full max-w-[640px] lg:scale-[1.08] aspect-[16/10]"
+            >
+              <Image
+                src={heroImage}
+                alt="DevSparks Web and Mobile App Development"
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 640px"
+                className="object-cover [html.light_&]:object-cover mix-blend-lighten [html.light_&]:mix-blend-normal"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_38%,#030817_92%)] [html.light_&]:hidden"
+              />
+
+              {/* Floating Innovate Build Grow Card */}
+              {!heroImage.includes("Innovate Build Grow") && (
+                <motion.div
+                  animate={{ y: [0, 6, 0] }}
+                  transition={{
+                    duration: 3.6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="hidden sm:flex flex-col absolute right-0 top-1/2 -translate-y-1/2 px-5 py-4 rounded-2xl bg-[#0b1533]/95 backdrop-blur-xl border border-blue-400/40 shadow-[0_0_30px_rgba(37,99,235,0.25)]"
+                >
+                  <span className="text-sm font-bold text-white">
+                    Innovate
+                  </span>
+                  <span className="text-sm font-bold text-blue-400">
+                    Build
+                  </span>
+                  <span className="text-sm font-bold text-[#f59e0b] flex items-center gap-1">
+                    Grow
+                    <Zap className="w-4 h-4 fill-[#f59e0b]" />
+                  </span>
+                </motion.div>
+              )}
+            </motion.div>
+          </div>
         </div>
 
-        {/* Bottom 4 Trust Items */}
-        <div className="mt-10 pt-6 border-t border-white/10 [html.light_&]:border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {TRUST_ITEMS.map((item) => {
-            const Icon = item.icon;
+        {/* BOTTOM STATISTICS */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="mt-10 rounded-2xl bg-[#07112b]/85 [html.light_&]:bg-white/95 border border-blue-400/20 [html.light_&]:border-slate-200 backdrop-blur-xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10 [html.light_&]:divide-slate-200 shadow-[0_15px_45px_rgba(0,0,0,0.25)] [html.light_&]:shadow-lg"
+        >
+          {stats.slice(0, 4).map((stat, idx) => {
+            const Icon = STAT_ICONS[idx % STAT_ICONS.length];
+
             return (
               <div
-                key={item.label}
-                className="flex items-center justify-center md:justify-start gap-3 px-3 py-2"
+                key={`${stat.label}-${idx}`}
+                className="px-5 py-5 flex items-center justify-center sm:justify-start gap-3.5"
               >
-                <span className="w-8 h-8 rounded-lg bg-[#f59e0b]/15 border border-[#f59e0b]/30 flex items-center justify-center text-[#f59e0b] shrink-0">
-                  <Icon className="w-4 h-4" />
+                <span className="w-11 h-11 rounded-xl bg-[#f59e0b]/10 border border-[#f59e0b]/30 flex items-center justify-center text-[#f59e0b] shrink-0">
+                  <Icon className="w-5 h-5" />
                 </span>
-                <span className="text-xs sm:text-sm font-semibold text-slate-200 [html.light_&]:text-slate-700">
-                  {item.label}
-                </span>
+
+                <div className="min-w-0">
+                  <p className="font-heading font-bold text-base sm:text-lg text-white [html.light_&]:text-slate-900 leading-tight">
+                    {stat.value}
+                  </p>
+
+                  <p className="text-[11px] sm:text-xs text-[#a3adc8] [html.light_&]:text-slate-600 truncate mt-1">
+                    {stat.label}
+                  </p>
+                </div>
               </div>
             );
           })}
-        </div>
+        </motion.div>
+
       </Container>
     </section>
   );
