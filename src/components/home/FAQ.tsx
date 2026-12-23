@@ -7,10 +7,15 @@ import { ArrowRight, Minus, Plus } from "lucide-react";
 import Container from "@/components/ui/Container";
 import { useSiteContent } from "@/lib/siteContent";
 
-export default function FAQ() {
+interface FAQProps {
+  headingAs?: "h1" | "h2";
+}
+
+export default function FAQ({ headingAs = "h2" }: FAQProps) {
   const site = useSiteContent();
   const faqs = site.faqs || [];
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const HeadingTag = headingAs;
 
   return (
     <section
@@ -30,10 +35,10 @@ export default function FAQ() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left Accordion */}
           <div className="lg:col-span-7">
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-white [html.light_&]:text-slate-900 leading-[1.12] mb-3">
+            <HeadingTag className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-white [html.light_&]:text-slate-900 leading-[1.12] mb-3">
               Frequently Asked{" "}
               <span className="text-[#f59e0b]">Questions</span>
-            </h1>
+            </HeadingTag>
             <p className="text-sm sm:text-base text-[#a3adc8] [html.light_&]:text-slate-600 mb-8 max-w-xl">
               Find quick answers to common questions about our services.
             </p>
@@ -52,6 +57,7 @@ export default function FAQ() {
                   >
                     <button
                       type="button"
+                      aria-expanded={isOpen}
                       onClick={() => setOpenIndex(isOpen ? null : idx)}
                       className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
                     >

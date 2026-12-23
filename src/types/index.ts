@@ -5,6 +5,7 @@ export interface NavItem {
 
 export interface ServiceItem {
   id: string;
+  slug?: string;
   title: string;
   description: string;
   iconName: string;

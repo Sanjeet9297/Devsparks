@@ -3,9 +3,12 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Mail } from "lucide-react";
 import Container from "@/components/ui/Container";
 import BackToTop from "@/components/layout/BackToTop";
 import { useSiteContent } from "@/lib/siteContent";
+import { CONTACT_EMAIL } from "@/lib/seo";
+import { trackEvent } from "@/lib/analytics";
 
 function InstagramIcon() {
   return (
@@ -38,13 +41,14 @@ function GithubIcon() {
 
 export default function Footer() {
   const site = useSiteContent();
+  const officialEmail = CONTACT_EMAIL;
 
   return (
     <>
       <footer className="w-full border-t border-white/[0.08] [html.light_&]:border-slate-200 bg-[#060b18] [html.light_&]:bg-slate-100/90 pt-14 pb-8">
         <Container>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10">
-            {/* Brand */}
+            {/* Column 1: Brand */}
             <div className="lg:col-span-4">
               <Link
                 href="/"
@@ -67,44 +71,78 @@ export default function Footer() {
                 {site.tagline || "Innovate • Build • Grow"}
               </p>
               <p className="mt-2.5 text-xs text-[#a3adc8] [html.light_&]:text-slate-600 leading-relaxed max-w-xs">
-                We build modern websites, mobile apps, and custom software solutions for startups and growing businesses worldwide.
+                A software development and digital technology agency partnering with startups, entrepreneurs, and growing businesses in India and worldwide.
               </p>
             </div>
 
-            {/* Quick Links */}
-            <div className="lg:col-span-3">
+            {/* Column 2: Quick Links */}
+            <div className="lg:col-span-2">
               <h3 className="font-heading font-bold text-sm text-white [html.light_&]:text-slate-900 mb-3.5">
                 Quick Links
               </h3>
               <ul className="space-y-2 text-xs text-[#a3adc8] [html.light_&]:text-slate-600">
                 <li><Link href="/" className="hover:text-[#f59e0b] transition-colors">Home</Link></li>
                 <li><Link href="/about" className="hover:text-[#f59e0b] transition-colors">About</Link></li>
-                <li><Link href="/services" className="hover:text-[#f59e0b] transition-colors">Services</Link></li>
                 <li><Link href="/portfolio" className="hover:text-[#f59e0b] transition-colors">Projects</Link></li>
-                <li><Link href="/faq" className="hover:text-[#f59e0b] transition-colors">FAQ</Link></li>
                 <li><Link href="/contact" className="hover:text-[#f59e0b] transition-colors">Contact</Link></li>
+                <li><Link href="/faq" className="hover:text-[#f59e0b] transition-colors">FAQ</Link></li>
+                <li><Link href="/blog" className="hover:text-[#f59e0b] transition-colors">Blog</Link></li>
               </ul>
             </div>
 
-            {/* Our Services */}
+            {/* Column 3: Our Services */}
             <div className="lg:col-span-3">
               <h3 className="font-heading font-bold text-sm text-white [html.light_&]:text-slate-900 mb-3.5">
                 Our Services
               </h3>
               <ul className="space-y-2 text-xs text-[#a3adc8] [html.light_&]:text-slate-600">
-                <li><Link href="/services" className="hover:text-[#f59e0b] transition-colors">Web Development</Link></li>
-                <li><Link href="/services" className="hover:text-[#f59e0b] transition-colors">Mobile App Development</Link></li>
-                <li><Link href="/services" className="hover:text-[#f59e0b] transition-colors">AI &amp; Automation</Link></li>
-                <li><Link href="/services" className="hover:text-[#f59e0b] transition-colors">Custom Software</Link></li>
-                <li><Link href="/services" className="hover:text-[#f59e0b] transition-colors">E-commerce Solutions</Link></li>
+                <li>
+                  <Link href="/services/web-development" className="hover:text-[#f59e0b] transition-colors">
+                    Web Development
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/mobile-app-development" className="hover:text-[#f59e0b] transition-colors">
+                    Mobile App Development
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/custom-software" className="hover:text-[#f59e0b] transition-colors">
+                    Custom Software
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/ai-automation" className="hover:text-[#f59e0b] transition-colors">
+                    AI Solutions
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/saas-development" className="hover:text-[#f59e0b] transition-colors">
+                    SaaS Development
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/ecommerce-development" className="hover:text-[#f59e0b] transition-colors">
+                    E-commerce Development
+                  </Link>
+                </li>
               </ul>
             </div>
 
-            {/* Follow Us */}
-            <div className="lg:col-span-2">
+            {/* Column 4: Contact */}
+            <div className="lg:col-span-3">
               <h3 className="font-heading font-bold text-sm text-white [html.light_&]:text-slate-900 mb-3.5">
-                Follow Us
+                Contact
               </h3>
+              <a
+                href={`mailto:${officialEmail}`}
+                onClick={() => trackEvent("email_click", { location: "footer" })}
+                className="inline-flex items-center gap-2 text-xs font-semibold text-[#f5f7ff] [html.light_&]:text-slate-800 hover:text-[#f59e0b] transition-colors mb-4"
+              >
+                <Mail className="w-4 h-4 text-[#f59e0b]" />
+                <span>{officialEmail}</span>
+              </a>
+
               <div className="flex items-center gap-2.5">
                 {site.instagram && (
                   <a
@@ -140,27 +178,34 @@ export default function Footer() {
                   </a>
                 )}
               </div>
-              <p className="mt-4 text-[11px] text-[#a3adc8] [html.light_&]:text-slate-600">
-                <a href={`mailto:${site.contactEmail}`} className="hover:text-[#f59e0b]">
-                  {site.contactEmail}
-                </a>
-              </p>
+              {site.contactLocation && (
+                <p className="mt-4 text-[11px] text-[#a3adc8] [html.light_&]:text-slate-600">
+                  {site.contactLocation}
+                </p>
+              )}
             </div>
           </div>
 
           {/* Bottom Bar */}
           <div className="border-t border-white/[0.08] [html.light_&]:border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a3adc8] [html.light_&]:text-slate-500">
             <span>&copy; 2026 {site.siteName || "DevSparks"}. All rights reserved.</span>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-6">
               <Link href="/privacy-policy" className="hover:text-white [html.light_&]:hover:text-slate-900 transition-colors">
                 Privacy Policy
               </Link>
               <Link href="/terms" className="hover:text-white [html.light_&]:hover:text-slate-900 transition-colors">
-                Terms of Service
+                Terms &amp; Conditions
               </Link>
-              <span className="text-[#f59e0b] font-semibold">
-                Build Better. Grow Bigger.
-              </span>
+              <a
+                href="#top"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                className="text-[#f59e0b] font-semibold hover:underline"
+              >
+                Back to Top &uarr;
+              </a>
             </div>
           </div>
         </Container>

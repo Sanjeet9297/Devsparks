@@ -10,7 +10,12 @@ import {
   CheckCircle2,
   AlertCircle,
   Globe,
+  Calendar,
 } from "lucide-react";
+import Container from "@/components/ui/Container";
+import { useSiteContent } from "@/lib/siteContent";
+import { CONTACT_EMAIL } from "@/lib/seo";
+import { trackEvent } from "@/lib/analytics";
 
 function InstagramIcon() {
   return (
@@ -40,16 +45,55 @@ function GithubIcon() {
     </svg>
   );
 }
-import Container from "@/components/ui/Container";
-import { useSiteContent } from "@/lib/siteContent";
 
-export default function ContactCTA() {
+const SERVICE_OPTIONS = [
+  "Web Development",
+  "Mobile App Development",
+  "Custom Software Development",
+  "AI Development & Automation",
+  "SaaS Development",
+  "E-commerce Development",
+  "Something else",
+];
+
+const BUDGET_OPTIONS = [
+  "₹0 – ₹5,000",
+  "₹5,000 – ₹10,000",
+  "₹10,000 – ₹20,000",
+  "₹20,000 – ₹50,000",
+  "₹50,000 – ₹1,00,000",
+  "₹1,00,000 – ₹3,00,000",
+  "Above ₹3,00,000",
+  "Not Decided Yet",
+];
+
+const TIMELINE_OPTIONS = [
+  "Immediately",
+  "Within 2–4 Weeks",
+  "Within 1–3 Months",
+  "Just Exploring",
+];
+
+interface ContactCTAProps {
+  headingAs?: "h1" | "h2";
+}
+
+export default function ContactCTA({ headingAs = "h2" }: ContactCTAProps) {
   const site = useSiteContent();
+  const officialEmail = CONTACT_EMAIL;
+  const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || "";
+  const HeadingTag = headingAs;
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    service: "Website design & development",
+    phone: "",
+    company: "",
+    service: "Web Development",
+    budget: "₹10,000 – ₹20,000",
+    timeline: "Within 2–4 Weeks",
     message: "",
+    website: "", // Honeypot field
   });
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
@@ -69,8 +113,16 @@ export default function ContactCTA() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    // Honeypot spam check: silently ignore automated bot submissions
+    if (formData.website.trim().length > 0) {
+      setStatus("success");
+      return;
+    }
+
     const trimmedName = formData.name.trim();
     const trimmedEmail = formData.email.trim();
+    const trimmedPhone = formData.phone.trim();
+    const trimmedCompany = formData.company.trim();
     const trimmedMessage = formData.message.trim();
 
     if (!trimmedName || !trimmedEmail || !trimmedMessage) {
@@ -81,21 +133,22 @@ export default function ContactCTA() {
 
     if (trimmedName.length < 2) {
       setStatus("error");
-      setErrorMessage("Name must be at least 2 characters.");
+      setErrorMessage("Full name must be at least 2 characters.");
       return;
     }
 
-    // Basic email check
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(trimmedEmail)) {
       setStatus("error");
-      setErrorMessage("Please provide a valid email address.");
+      setErrorMessage("Please provide a valid business email address.");
       return;
     }
 
     if (trimmedMessage.length < 10) {
       setStatus("error");
-      setErrorMessage("Message must be at least 10 characters.");
+      setErrorMessage(
+        "Please share at least 10 characters describing your project."
+      );
       return;
     }
 
@@ -113,7 +166,11 @@ export default function ContactCTA() {
         body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
+          phone: trimmedPhone,
+          company: trimmedCompany,
           service: formData.service,
+          budget: formData.budget,
+          timeline: formData.timeline,
           message: trimmedMessage,
         }),
       });
@@ -126,6 +183,11 @@ export default function ContactCTA() {
         );
       }
 
+      trackEvent("contact_form_submit", {
+        service: formData.service,
+        budget: formData.budget,
+        timeline: formData.timeline,
+      });
       setStatus("success");
     } catch (error) {
       setStatus("error");
@@ -153,15 +215,18 @@ export default function ContactCTA() {
 
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left Column: Get In Touch + Contact Info + Glowing City Skyline */}
+          {/* Left Column: Get In Touch + Contact Info + Discovery Call + Skyline */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-6">
             <div>
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#f5f7ff] [html.light_&]:text-[#0f172a] tracking-tight leading-[1.12] mb-3">
+              <span className="text-[#f59e0b] text-[11px] font-extrabold uppercase tracking-[2.1px] block mb-2.5">
+                Start a Conversation
+              </span>
+              <HeadingTag className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#f5f7ff] [html.light_&]:text-[#0f172a] tracking-tight leading-[1.12] mb-3">
                 Get In <span className="text-[#f59e0b]">Touch</span>
-              </h1>
+              </HeadingTag>
               <p className="text-sm sm:text-base text-[#a3adc8] [html.light_&]:text-slate-600 leading-relaxed mb-7">
-                Have a project in mind? Let&apos;s discuss how we can help you
-                achieve your goals.
+                Share your project goals, timeline, and requirements. Our team
+                will review your brief and respond within 1 business day.
               </p>
 
               <div className="space-y-4">
@@ -171,13 +236,16 @@ export default function ContactCTA() {
                   </span>
                   <div>
                     <small className="block text-[11px] text-[#a3adc8] [html.light_&]:text-slate-500 font-semibold">
-                      Email Us
+                      Official Business Email
                     </small>
                     <a
-                      href={`mailto:${site.contactEmail}`}
+                      href={`mailto:${officialEmail}`}
+                      onClick={() =>
+                        trackEvent("email_click", { location: "contact_section" })
+                      }
                       className="font-heading font-semibold text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] hover:text-[#f59e0b] transition-colors"
                     >
-                      {site.contactEmail}
+                      {officialEmail}
                     </a>
                   </div>
                 </div>
@@ -208,13 +276,51 @@ export default function ContactCTA() {
                     </span>
                     <div>
                       <small className="block text-[11px] text-[#a3adc8] [html.light_&]:text-slate-500 font-semibold">
-                        Our Location
+                        Serving India &amp; Global Clients
                       </small>
                       <p className="font-heading font-semibold text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a]">
                         {site.contactLocation}
                       </p>
                     </div>
                   </div>
+                )}
+              </div>
+
+              {/* Discovery Call Integration Point */}
+              <div className="mt-6 p-4 rounded-2xl bg-[#07112b]/85 [html.light_&]:bg-slate-50 border border-blue-400/20 [html.light_&]:border-slate-200">
+                <p className="text-xs font-bold text-white [html.light_&]:text-slate-900 mb-1">
+                  Prefer a live discussion?
+                </p>
+                <p className="text-[11px] text-[#a3adc8] [html.light_&]:text-slate-600 mb-3">
+                  Schedule a discovery call to discuss your product roadmap and
+                  technical requirements.
+                </p>
+                {bookingUrl ? (
+                  <a
+                    href={bookingUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent("discovery_call_click", { mode: "booking_url" })
+                    }
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/15 border border-blue-400/35 text-xs font-bold text-sky-300 [html.light_&]:text-blue-700 hover:bg-blue-500/25 transition-colors"
+                  >
+                    <Calendar className="w-3.5 h-3.5" />
+                    Book a Discovery Call
+                  </a>
+                ) : (
+                  <a
+                    href={`mailto:${officialEmail}?subject=${encodeURIComponent(
+                      "Discovery Call Request — DevSparks"
+                    )}`}
+                    onClick={() =>
+                      trackEvent("discovery_call_click", { mode: "email" })
+                    }
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/15 border border-blue-400/35 text-xs font-bold text-sky-300 [html.light_&]:text-blue-700 hover:bg-blue-500/25 transition-colors"
+                  >
+                    <Calendar className="w-3.5 h-3.5" />
+                    Request a Discovery Call
+                  </a>
                 )}
               </div>
 
@@ -271,7 +377,7 @@ export default function ContactCTA() {
             </div>
 
             {/* Blended Glowing City Skyline */}
-            <div className="neon-blend-frame relative w-full flex-1 min-h-[220px] overflow-hidden">
+            <div className="neon-blend-frame relative w-full flex-1 min-h-[200px] overflow-hidden">
               <Image
                 src="/images/getintouch.jpeg"
                 alt="DevSparks New Delhi India — Get In Touch"
@@ -279,7 +385,6 @@ export default function ContactCTA() {
                 sizes="(max-width: 768px) 100vw, 480px"
                 className="object-cover object-center mix-blend-lighten [html.light_&]:mix-blend-normal"
               />
-              {/* Edge vignette so zero rectangular border is visible */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_38%,#030817_92%)] [html.light_&]:hidden"
@@ -287,27 +392,35 @@ export default function ContactCTA() {
             </div>
           </div>
 
-          {/* Right Column: Send Us a Message Glass Card */}
+          {/* Right Column: Project Enquiry Form Glass Card */}
           <div className="lg:col-span-7 rounded-2xl border border-blue-400/25 [html.light_&]:border-slate-200 bg-[#07112b]/85 [html.light_&]:bg-white backdrop-blur-xl p-6 sm:p-8 md:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.35)] [html.light_&]:shadow-xl">
-            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#f5f7ff] [html.light_&]:text-[#0f172a] mb-6">
-              Send Us a Message
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#f5f7ff] [html.light_&]:text-[#0f172a] mb-2">
+              Project Enquiry Form
             </h2>
+            <p className="text-xs sm:text-sm text-[#a3adc8] [html.light_&]:text-slate-600 mb-6">
+              Tell us about your project and we will get back to you with a
+              tailored plan.
+            </p>
 
             {status === "success" ? (
-              <div className="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+              <div className="flex flex-col items-center justify-center text-center py-14 px-4">
                 <div className="w-14 h-14 rounded-full bg-[#53f5dc]/15 border border-[#53f5dc]/40 flex items-center justify-center text-[#53f5dc] mb-4">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-heading text-2xl font-bold text-[#f5f7ff] [html.light_&]:text-[#0f172a] mb-2">
-                  Inquiry Received!
+                  Enquiry Received!
                 </h3>
                 <p className="text-xs sm:text-sm text-[#a3adc8] [html.light_&]:text-slate-600 max-w-md leading-relaxed mb-6">
                   Thank you,{" "}
                   <span className="text-[#f5f7ff] [html.light_&]:text-[#0f172a] font-semibold">
                     {formData.name}
                   </span>
-                  ! Your project details have been saved and our team will get
-                  back to you shortly.
+                  ! Your project details have been submitted securely and our
+                  team will respond to{" "}
+                  <span className="text-[#f59e0b] font-semibold">
+                    {formData.email}
+                  </span>{" "}
+                  within 1 business day.
                 </p>
                 <button
                   type="button"
@@ -316,13 +429,18 @@ export default function ContactCTA() {
                     setFormData({
                       name: "",
                       email: "",
-                      service: "Website design & development",
+                      phone: "",
+                      company: "",
+                      service: "Web Development",
+                      budget: "₹10,000 – ₹20,000",
+                      timeline: "Within 2–4 Weeks",
                       message: "",
+                      website: "",
                     });
                   }}
-                  className="px-5 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.12] text-xs font-semibold text-[#53f5dc] hover:bg-white/[0.08] transition-colors"
+                  className="px-5 py-2.5 rounded-xl bg-white/[0.05] [html.light_&]:bg-slate-100 border border-white/[0.12] [html.light_&]:border-slate-200 text-xs font-semibold text-[#53f5dc] [html.light_&]:text-blue-700 hover:bg-white/[0.08] transition-colors cursor-pointer"
                 >
-                  Send another inquiry
+                  Submit another enquiry
                 </button>
               </div>
             ) : (
@@ -331,49 +449,106 @@ export default function ContactCTA() {
                 noValidate
                 className="space-y-4 sm:space-y-5"
               >
+                {/* Honeypot spam protection */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={handleChange}
+                  />
+                </div>
+
                 {status === "error" && (
-                  <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-center gap-2">
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 [html.light_&]:text-red-700 text-xs flex items-center gap-2"
+                  >
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{errorMessage}</span>
                   </div>
                 )}
 
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
-                  >
-                    Your Name *
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Your Name"
-                    className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/45 [html.light_&]:placeholder:text-slate-400 focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="name"
+                      className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
+                    >
+                      Full Name *
+                    </label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      required
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="Your full name"
+                      className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/45 [html.light_&]:placeholder:text-slate-400 focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="email"
+                      className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
+                    >
+                      Business Email *
+                    </label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="you@company.com"
+                      className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/45 [html.light_&]:placeholder:text-slate-400 focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
+                    />
+                  </div>
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
-                  >
-                    Your Email *
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="Your Email"
-                    className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/45 [html.light_&]:placeholder:text-slate-400 focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
-                  />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="phone"
+                      className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
+                    >
+                      Phone Number (optional)
+                    </label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="+91 ..."
+                      className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/45 [html.light_&]:placeholder:text-slate-400 focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="company"
+                      className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
+                    >
+                      Company Name (optional)
+                    </label>
+                    <input
+                      id="company"
+                      name="company"
+                      type="text"
+                      value={formData.company}
+                      onChange={handleChange}
+                      placeholder="Your company or startup"
+                      className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/45 [html.light_&]:placeholder:text-slate-400 focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
+                    />
+                  </div>
                 </div>
 
                 <div>
@@ -381,7 +556,7 @@ export default function ContactCTA() {
                     htmlFor="service"
                     className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
                   >
-                    What can we help with?
+                    Service Required *
                   </label>
                   <select
                     id="service"
@@ -390,20 +565,58 @@ export default function ContactCTA() {
                     onChange={handleChange}
                     className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
                   >
-                    <option value="Website design & development">
-                      Website design &amp; development
-                    </option>
-                    <option value="Mobile app development">
-                      Mobile app development
-                    </option>
-                    <option value="AI & automation">AI &amp; automation</option>
-                    <option value="Custom software / API">
-                      Custom software / API
-                    </option>
-                    <option value="E-commerce">E-commerce</option>
-                    <option value="SaaS / MVP">SaaS / MVP</option>
-                    <option value="Something else">Something else</option>
+                    {SERVICE_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
                   </select>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      htmlFor="budget"
+                      className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
+                    >
+                      Estimated Project Budget
+                    </label>
+                    <select
+                      id="budget"
+                      name="budget"
+                      value={formData.budget}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
+                    >
+                      {BUDGET_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="timeline"
+                      className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
+                    >
+                      Expected Project Timeline
+                    </label>
+                    <select
+                      id="timeline"
+                      name="timeline"
+                      value={formData.timeline}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all"
+                    >
+                      {TIMELINE_OPTIONS.map((opt) => (
+                        <option key={opt} value={opt}>
+                          {opt}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
                 <div>
@@ -411,7 +624,7 @@ export default function ContactCTA() {
                     htmlFor="message"
                     className="block text-xs font-semibold text-[#dce2f7] [html.light_&]:text-slate-700 mb-1.5"
                   >
-                    Your Message *
+                    Project Description *
                   </label>
                   <textarea
                     id="message"
@@ -420,7 +633,7 @@ export default function ContactCTA() {
                     rows={4}
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Your Message"
+                    placeholder="Briefly describe your goals, key features, or any reference websites/apps..."
                     className="w-full rounded-xl border border-blue-400/20 [html.light_&]:border-slate-300 bg-[#040a1c]/90 [html.light_&]:bg-white px-4 py-3 text-sm text-[#f5f7ff] [html.light_&]:text-[#0f172a] placeholder:text-[#a3adc8]/45 [html.light_&]:placeholder:text-slate-400 focus:border-blue-400/70 [html.light_&]:focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/15 transition-all resize-y min-h-[115px]"
                   />
                 </div>
@@ -431,12 +644,18 @@ export default function ContactCTA() {
                     disabled={status === "loading"}
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-slate-950 font-bold text-sm shadow-[0_10px_28px_rgba(245,158,11,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(245,158,11,0.45)] disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
                   >
-                    {status === "loading" ? "Sending..." : "Send Message"}
+                    {status === "loading" ? "Submitting Enquiry..." : "Submit Project Enquiry"}
                     <ArrowRight className="w-4 h-4" />
                   </button>
 
                   <p className="mt-3 text-[11px] text-[#a3adc8]/80 [html.light_&]:text-slate-500 text-center">
-                    We typically respond within 1 business day.
+                    We typically respond within 1 business day. Direct email:{" "}
+                    <a
+                      href={`mailto:${officialEmail}`}
+                      className="text-[#f59e0b] hover:underline"
+                    >
+                      {officialEmail}
+                    </a>
                   </p>
                 </div>
               </form>
@@ -447,4 +666,3 @@ export default function ContactCTA() {
     </section>
   );
 }
-

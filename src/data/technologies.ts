@@ -3,71 +3,132 @@ import { ProcessStep, WhyItem } from "@/types";
 export const processData: ProcessStep[] = [
   {
     step: "01",
-    phase: "DISCOVER",
-    title: "Listen & define",
-    description: "We learn about your goals, audience, challenges and what success should look like.",
+    phase: "DISCOVERY",
+    title: "Discovery & Planning",
+    description:
+      "We understand your business goals, target users, core requirements, and project scope to build a clear roadmap.",
   },
   {
     step: "02",
-    phase: "DESIGN",
-    title: "Plan the experience",
-    description: "We shape the structure, user journeys and visual direction before building.",
+    phase: "STRATEGY",
+    title: "Research & Strategy",
+    description:
+      "We define the technical architecture, user flows, and feature priorities aligned with your budget and timeline.",
   },
   {
     step: "03",
-    phase: "BUILD",
-    title: "Develop & refine",
-    description: "We build in focused stages, review the details and test key user flows.",
+    phase: "DESIGN",
+    title: "UI/UX Design",
+    description:
+      "We craft clean, intuitive, and conversion-focused interfaces tailored for desktop, tablet, and mobile devices.",
   },
   {
     step: "04",
+    phase: "ENGINEERING",
+    title: "Development",
+    description:
+      "We build your frontend, backend, APIs, and integrations in structured milestones with regular progress updates.",
+  },
+  {
+    step: "05",
+    phase: "QUALITY",
+    title: "Testing & Quality Assurance",
+    description:
+      "We test across browsers and devices for responsiveness, performance, security, and edge-case reliability.",
+  },
+  {
+    step: "06",
     phase: "LAUNCH",
-    title: "Ship & improve",
-    description: "We prepare for launch and identify sensible next steps as your needs evolve.",
+    title: "Deployment & Support",
+    description:
+      "We handle production deployment, monitoring setup, and ongoing technical support as your product grows.",
   },
 ];
 
 export const whyDevSparksData: WhyItem[] = [
   {
-    icon: "🤝",
-    title: "Clear communication",
-    description: "Know what's happening, what comes next and where decisions are needed.",
+    icon: "Target",
+    title: "Business-Focused Solutions",
+    description:
+      "Every feature and interface is engineered around measurable business outcomes, usability, and lead conversion.",
   },
   {
-    icon: "🎯",
-    title: "Built for your goals",
-    description: "Solutions start with your real requirements, not unnecessary complexity.",
+    icon: "Cpu",
+    title: "Modern Technology Stack",
+    description:
+      "We build with proven, modern frameworks like React, Next.js, Node.js, Laravel, and React Native.",
   },
   {
-    icon: "⚡",
-    title: "Modern, practical tech",
-    description: "Choose tools that fit the product and support long-term maintainability.",
+    icon: "Layers",
+    title: "Scalable Architecture",
+    description:
+      "Systems designed to handle growing traffic, new features, and third-party integrations without costly rewrites.",
   },
   {
-    icon: "📱",
-    title: "Responsive by default",
-    description: "Experiences designed to work smoothly across phones, tablets and desktops.",
+    icon: "Code2",
+    title: "Clean and Maintainable Code",
+    description:
+      "Structured, type-safe, well-documented codebases that are easy for teams to maintain and extend long-term.",
   },
   {
-    icon: "🔍",
-    title: "Attention to detail",
-    description: "Careful implementation, useful feedback and a focus on the small things.",
+    icon: "MessageSquare",
+    title: "Transparent Communication",
+    description:
+      "Clear milestone tracking, honest timelines, and direct collaboration from initial discovery through launch.",
   },
   {
-    icon: "🌱",
-    title: "Ready to evolve",
-    description: "Build a useful foundation now, with room to improve as you learn.",
+    icon: "LifeBuoy",
+    title: "Ongoing Technical Support",
+    description:
+      "Reliable post-launch maintenance, security updates, performance tuning, and continuous improvements.",
+  },
+];
+
+export interface TechnologyCategory {
+  category: string;
+  items: string[];
+}
+
+export const technologyCategories: TechnologyCategory[] = [
+  {
+    category: "Frontend",
+    items: [
+      "HTML",
+      "CSS",
+      "React.js",
+      "Next.js",
+      "JavaScript",
+      "TypeScript",
+      "Tailwind CSS",
+    ],
+  },
+  {
+    category: "Backend",
+    items: ["Node.js", "Express.js", "PHP", "Laravel", "Java", "Python", "AI / ML"],
+  },
+  {
+    category: "Mobile",
+    items: ["React Native", "Android", "iOS", "Flutter"],
+  },
+  {
+    category: "Database",
+    items: ["MongoDB", "MySQL", "PostgreSQL"],
+  },
+  {
+    category: "Cloud & Tools",
+    items: ["AWS", "Firebase", "Docker", "cPanel", "Git", "GitHub", "Selenium"],
   },
 ];
 
 export const coreTechnologies = [
+  "React.js",
   "Next.js",
-  "React",
   "TypeScript",
   "Tailwind CSS",
   "Node.js",
+  "Laravel",
+  "React Native",
+  "MongoDB",
   "PostgreSQL",
-  "REST & GraphQL",
-  "Cloud Infrastructure",
+  "AWS",
 ];
-

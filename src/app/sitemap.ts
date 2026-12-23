@@ -4,7 +4,16 @@ import { canonicalUrl } from "@/lib/seo";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-12-21T00:00:00.000Z");
+  const now = new Date("2026-12-23T00:00:00.000Z");
+
+  const serviceSlugs = [
+    "web-development",
+    "mobile-app-development",
+    "custom-software",
+    "ai-automation",
+    "saas-development",
+    "ecommerce-development",
+  ];
 
   return [
     {
@@ -19,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...serviceSlugs.map((slug) => ({
+      url: canonicalUrl(`/services/${slug}`),
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
     {
       url: canonicalUrl("/portfolio"),
       lastModified: now,
@@ -30,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: canonicalUrl("/founder"),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
     {
       url: canonicalUrl("/blog"),

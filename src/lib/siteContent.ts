@@ -3,6 +3,13 @@
 import { useEffect, useState } from "react";
 import { API_BASE_URL, SiteSettingsItem } from "@/lib/adminApi";
 
+export const DEFAULT_TECH_CAPABILITIES = [
+  { value: "Full-Stack Web", label: "React, Next.js, Node & Laravel" },
+  { value: "Mobile Apps", label: "Android, iOS & React Native" },
+  { value: "AI & SaaS", label: "Automation & Cloud Platforms" },
+  { value: "Global Delivery", label: "India & International Clients" },
+];
+
 export const DEFAULT_SITE_CONTENT: SiteSettingsItem = {
   siteName: "DevSparks",
   tagline: "Innovate • Build • Grow",
@@ -14,62 +21,87 @@ export const DEFAULT_SITE_CONTENT: SiteSettingsItem = {
   githubUrl: "",
   maintenanceMode: false,
 
-  heroTitle: "Build Your Dream Project",
-  heroHighlight: "with DevSparks",
+  heroTitle: "We Build Digital Products",
+  heroHighlight: "That Grow Your Business.",
   heroSubtitle:
-    "We craft innovative web and mobile solutions that help your business grow in the digital world.",
+    "From powerful websites and mobile applications to custom software and AI-powered solutions, we help businesses turn ambitious ideas into scalable digital products.",
   heroImageUrl: "/images/Innovate Build Grow_ Neon Coding Laptop.png",
-  heroPrimaryCta: "Let's Work Together",
+  heroPrimaryCta: "Start Your Project",
   heroSecondaryCta: "Explore Our Work",
 
-  stats: [
-    { value: "100%", label: "Client Satisfaction" },
-    { value: "50+", label: "Projects Delivered" },
-    { value: "1.6+ Years", label: "Of Experience" },
-    { value: "24/7", label: "Support" },
-  ],
+  stats: DEFAULT_TECH_CAPABILITIES,
 
   aboutTitle: "About DevSparks",
   aboutSubtitle:
-    "We are a passionate team of developers dedicated to delivering innovative and scalable solutions.",
+    "A software development and digital technology agency partnering with startups, entrepreneurs, and growing businesses.",
   aboutStory:
-    "DevSparks was born from a simple idea — to make digital innovation accessible for every business. What started as a passion project has grown into a trusted development partner for clients across India and worldwide.",
+    "DevSparks was built with a clear purpose — to help ambitious businesses turn ideas into reliable, scalable digital products. From custom websites and mobile apps to SaaS platforms and AI automation, we combine clean engineering with business-focused thinking for clients in India and worldwide.",
   aboutImageUrl: "/images/DevSparks Team Coding Together.png",
   missionText:
-    "To deliver high-quality, scalable, and innovative software solutions that empower businesses to grow.",
+    "To deliver high-quality, scalable, and maintainable software solutions that empower businesses to grow with confidence.",
   visionText:
-    "To become a trusted global partner in modern web, mobile, and AI-driven digital transformation.",
+    "To be a trusted long-term technology partner for startups and growing enterprises across India and global markets.",
 
   faqs: [
     {
-      question: "What services does DevSparks provide?",
+      question: "What services does DevSparks offer?",
       answer:
-        "We build custom websites, Next.js & React web applications, mobile apps (React Native), MERN & Laravel backends, e-commerce stores, and AI workflow automations.",
+        "DevSparks offers Website Development, Mobile App Development (Android & iOS), Custom Software Development, AI Development & Automation, SaaS Platform Development, and E-commerce Development.",
+    },
+    {
+      question: "How much does website development cost?",
+      answer:
+        "Project cost depends on scope, design complexity, integrations, and timeline. Simple landing pages and starter websites can start from ₹5,000–₹20,000, while custom web applications, e-commerce platforms, and SaaS products are scoped transparently based on your exact requirements.",
+    },
+    {
+      question: "How long does it take to develop a website?",
+      answer:
+        "A standard business website generally takes 2–3 weeks from discovery to launch. Custom web applications, e-commerce stores, and SaaS MVPs typically take 4–10 weeks depending on features and integrations.",
+    },
+    {
+      question: "Do you develop Android and iOS applications?",
+      answer:
+        "Yes. We build cross-platform and native mobile applications for both Android and iOS using React Native and modern Android technologies, complete with API integrations and store deployment support.",
+    },
+    {
+      question: "Can you build custom business software?",
+      answer:
+        "Yes. We design and engineer tailored internal tools, CRM/ERP workflows, admin portals, dashboards, and REST/GraphQL APIs built specifically around how your business operates.",
+    },
+    {
+      question: "Do you provide ongoing maintenance and support?",
+      answer:
+        "Yes. After launch, we provide ongoing technical support, security updates, performance optimization, bug fixes, and feature enhancements as your business scales.",
     },
     {
       question: "Do you work with international clients?",
       answer:
-        "Yes! While we are based in India, we collaborate with startups, agencies, and businesses worldwide with clear async communication and milestone-based delivery.",
+        "Yes. While DevSparks is based in India, we work with startups, founders, and businesses worldwide using structured milestone-based delivery and clear communication.",
     },
     {
-      question: "What technologies do you use?",
+      question: "How can I start a project with DevSparks?",
       answer:
-        "Our core stack includes React.js, Next.js, TypeScript, Node.js, Express, MongoDB, PostgreSQL, Laravel, PHP, React Native, and Tailwind CSS.",
-    },
-    {
-      question: "How long does a typical project take?",
-      answer:
-        "A business website usually takes 1–3 weeks, while custom web apps, SaaS MVPs, or mobile apps typically take 4–8 weeks depending on scope.",
-    },
-    {
-      question: "Do you provide post-launch support?",
-      answer:
-        "Yes, we offer ongoing maintenance, performance monitoring, feature updates, and deployment support after launch.",
+        "Fill out our project enquiry form on the Contact page or email us directly at hello@devsparks.in with your goals, timeline, and budget range. We will respond within 1 business day to schedule a discovery discussion.",
     },
   ],
 };
 
-const SITE_CONTENT_CACHE_KEY = "devsparks_site_content_v1";
+const SITE_CONTENT_CACHE_KEY = "devsparks_site_content_v2";
+
+// Guard against legacy placeholder stats from older backend seed records
+const LEGACY_PLACEHOLDER_VALUES = new Set(["100%", "50+", "1.6+ Years", "24/7"]);
+
+function sanitizeStats(
+  incoming?: { value: string; label: string }[]
+): { value: string; label: string }[] {
+  if (!Array.isArray(incoming) || incoming.length === 0) {
+    return DEFAULT_TECH_CAPABILITIES;
+  }
+  const hasLegacyPlaceholder = incoming.some((item) =>
+    LEGACY_PLACEHOLDER_VALUES.has(item.value)
+  );
+  return hasLegacyPlaceholder ? DEFAULT_TECH_CAPABILITIES : incoming;
+}
 
 export function useSiteContent(): SiteSettingsItem {
   const [content, setContent] = useState<SiteSettingsItem>(() => {
@@ -77,7 +109,12 @@ export function useSiteContent(): SiteSettingsItem {
     try {
       const cached = localStorage.getItem(SITE_CONTENT_CACHE_KEY);
       if (!cached) return DEFAULT_SITE_CONTENT;
-      return { ...DEFAULT_SITE_CONTENT, ...(JSON.parse(cached) as Partial<SiteSettingsItem>) };
+      const parsed = JSON.parse(cached) as Partial<SiteSettingsItem>;
+      return {
+        ...DEFAULT_SITE_CONTENT,
+        ...parsed,
+        stats: sanitizeStats(parsed.stats),
+      };
     } catch {
       return DEFAULT_SITE_CONTENT;
     }
@@ -89,16 +126,15 @@ export function useSiteContent(): SiteSettingsItem {
       .then((res) => res.json())
       .then((payload) => {
         if (cancelled || !payload?.success || !payload.data) return;
+        const data = payload.data as Partial<SiteSettingsItem>;
         const merged: SiteSettingsItem = {
           ...DEFAULT_SITE_CONTENT,
-          ...payload.data,
-          stats:
-            Array.isArray(payload.data.stats) && payload.data.stats.length > 0
-              ? payload.data.stats
-              : DEFAULT_SITE_CONTENT.stats,
+          ...data,
+          contactEmail: data.contactEmail || "hello@devsparks.in",
+          stats: sanitizeStats(data.stats),
           faqs:
-            Array.isArray(payload.data.faqs) && payload.data.faqs.length > 0
-              ? payload.data.faqs
+            Array.isArray(data.faqs) && data.faqs.length > 0
+              ? data.faqs
               : DEFAULT_SITE_CONTENT.faqs,
         };
         setContent(merged);

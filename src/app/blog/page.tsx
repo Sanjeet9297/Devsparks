@@ -82,14 +82,14 @@ export default function BlogPage() {
       <JsonLd data={blogSchema} />
       <Container>
         <div className="max-w-2xl mb-12">
-          <span className="text-[#53f5dc] text-[11px] font-extrabold uppercase tracking-[2.1px] block mb-3">
-            Articles & Insights
+          <span className="text-[#f59e0b] text-[11px] font-extrabold uppercase tracking-[2.1px] block mb-3">
+            Articles &amp; Insights
           </span>
-          <h1 className="text-4xl sm:text-5xl font-bold text-[#f5f7ff] tracking-tight leading-[1.1] mb-4">
+          <h1 className="text-4xl sm:text-5xl font-bold text-[#f5f7ff] [html.light_&]:text-slate-900 tracking-tight leading-[1.1] mb-4">
             Studio notes and{" "}
-            <span className="text-gradient">technical perspectives.</span>
+            <span className="text-[#f59e0b]">technical perspectives.</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#a3adc8] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#a3adc8] [html.light_&]:text-slate-600 leading-relaxed">
             Observations on building modern software, crafting interfaces, and scaling digital products.
           </p>
         </div>
@@ -98,24 +98,24 @@ export default function BlogPage() {
           {articles.map((item, index) => (
             <article
               key={index}
-              className="p-6 sm:p-7 rounded-2xl bg-[#101629] border border-white/[0.09] flex flex-col justify-between hover:border-[#53f5dc]/35 transition-all duration-300 hover:-translate-y-1"
+              className="p-6 sm:p-7 rounded-2xl bg-[#07112b]/85 [html.light_&]:bg-white border border-blue-400/20 [html.light_&]:border-slate-200 flex flex-col justify-between hover:border-blue-400/45 transition-all duration-300 hover:-translate-y-1"
             >
               <div>
-                <div className="flex items-center justify-between text-xs text-[#a3adc8] mb-4">
-                  <span className="text-[#53f5dc] font-semibold">{item.category}</span>
+                <div className="flex items-center justify-between text-xs text-[#a3adc8] [html.light_&]:text-slate-500 mb-4">
+                  <span className="text-[#f59e0b] font-semibold">{item.category}</span>
                   <span>{item.date}</span>
                 </div>
-                <h2 className="font-heading text-lg font-bold text-[#f5f7ff] tracking-tight mb-3">
+                <h2 className="font-heading text-lg font-bold text-[#f5f7ff] [html.light_&]:text-slate-900 tracking-tight mb-3">
                   {item.title}
                 </h2>
-                <p className="text-xs sm:text-[13px] text-[#a3adc8] leading-relaxed mb-6">
+                <p className="text-xs sm:text-[13px] text-[#a3adc8] [html.light_&]:text-slate-600 leading-relaxed mb-6">
                   {item.summary}
                 </p>
               </div>
 
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#53f5dc] [html.light_&]:text-teal-700 hover:text-[#9ef9e9] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#f59e0b] hover:underline transition-colors"
               >
                 Discuss this topic
                 <ArrowUpRight className="w-3.5 h-3.5" />

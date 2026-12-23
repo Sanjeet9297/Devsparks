@@ -8,8 +8,13 @@ import { motion } from "framer-motion";
 import Container from "@/components/ui/Container";
 import { useSiteContent } from "@/lib/siteContent";
 
-export default function AboutPreview() {
+interface AboutPreviewProps {
+  headingAs?: "h1" | "h2";
+}
+
+export default function AboutPreview({ headingAs = "h2" }: AboutPreviewProps) {
   const site = useSiteContent();
+  const HeadingTag = headingAs;
   const aboutImg =
     !site.aboutImageUrl || site.aboutImageUrl === "/images/devsparks.jpg"
       ? "/images/DevSparks Team Coding Together.png"
@@ -33,12 +38,12 @@ export default function AboutPreview() {
         {/* Top Row: About DevSparks + Blended Team Image */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-16">
           <div className="lg:col-span-6">
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold text-white [html.light_&]:text-slate-900 tracking-tight leading-[1.1] mb-4">
+            <HeadingTag className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-bold text-white [html.light_&]:text-slate-900 tracking-tight leading-[1.1] mb-4">
               {site.aboutTitle?.split(" ")[0] || "About"}{" "}
               <span className="text-[#f59e0b]">
                 {site.aboutTitle?.split(" ").slice(1).join(" ") || "DevSparks"}
               </span>
-            </h1>
+            </HeadingTag>
             <p className="text-sm sm:text-base text-[#b7c1db] [html.light_&]:text-slate-600 leading-relaxed max-w-lg mb-4">
               {site.aboutSubtitle}
             </p>

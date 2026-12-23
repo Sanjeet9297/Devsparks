@@ -270,6 +270,13 @@ export default function Portfolio() {
                     )}
                   </div>
 
+                  {/* Category Badge */}
+                  {project.artLabel && (
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#f59e0b] mb-1.5">
+                      {project.artLabel}
+                    </span>
+                  )}
+
                   {/* Title */}
                   <h3 className="font-heading text-lg sm:text-xl font-bold text-[#f5f7ff] [html.light_&]:text-[#0f172a] tracking-tight mb-2">
                     {project.title}
@@ -301,7 +308,7 @@ export default function Portfolio() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#f97316] text-slate-950 font-bold text-xs shadow-md hover:opacity-95 transition-opacity shrink-0"
                     >
-                      View
+                      View Project
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}

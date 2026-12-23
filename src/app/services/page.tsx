@@ -52,7 +52,7 @@ export default function ServicesPage() {
     <div className="pt-2 pb-12">
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={serviceSchema} />
-      <Services />
+      <Services headingAs="h1" />
     </div>
   );
 }

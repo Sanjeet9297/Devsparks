@@ -50,13 +50,21 @@ export const metadata: Metadata = {
     "Custom Software Development India",
     "React and Next.js Development Agency",
     "Freelance Web Developer",
+    "Sanjeet Kumar",
+    "Sanjeet Kumar DevSparks",
   ],
-  authors: [{ name: "DevSparks", url: SITE_URL }],
+  authors: [
+    { name: "Sanjeet Kumar", url: `${SITE_URL}/about/` },
+    { name: "DevSparks", url: SITE_URL },
+  ],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   alternates: {
     canonical: canonicalUrl("/"),
   },
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
   robots: {
     index: true,
     follow: true,
@@ -107,6 +115,13 @@ const organizationSchema = {
   url: SITE_URL,
   logo: SITE_LOGO,
   email: CONTACT_EMAIL,
+  founder: {
+    "@type": "Person",
+    name: "Sanjeet Kumar",
+    jobTitle: "Founder",
+    image: `${SITE_URL}/images/Sanjeet_founder.png`,
+    url: `${SITE_URL}/founder/`,
+  },
   sameAs: [INSTAGRAM_URL],
 };
 
@@ -125,6 +140,12 @@ const professionalServiceSchema = {
   url: SITE_URL,
   image: SITE_LOGO,
   email: CONTACT_EMAIL,
+  founder: {
+    "@type": "Person",
+    name: "Sanjeet Kumar",
+    jobTitle: "Founder",
+    image: `${SITE_URL}/images/Sanjeet_founder.png`,
+  },
   description:
     "Web development, mobile app development, AI automation, and custom software development agency serving India and international clients.",
   areaServed: ["India", "Worldwide"],
@@ -137,6 +158,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const gaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
 
   return (
     <html
@@ -171,6 +194,16 @@ export default function RootLayout({
               {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
             </Script>
           </>
+        )}
+        {gtmId && (
+          <Script id="gtm-init" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
+          </Script>
+        )}
+        {clarityId && (
+          <Script id="clarity-init" strategy="afterInteractive">
+            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${clarityId}");`}
+          </Script>
         )}
         <div className="topline-glow w-full shrink-0" />
         <SiteChrome>{children}</SiteChrome>

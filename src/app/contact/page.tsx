@@ -34,7 +34,7 @@ export default function ContactPage() {
   return (
     <div className="pt-2 pb-12">
       <JsonLd data={breadcrumbSchema} />
-      <ContactCTA />
+      <ContactCTA headingAs="h1" />
     </div>
   );
 }
